@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باقة من تصميمك</title>
+<meta name="description" content="صمّم باقة ورد ثلاثية الأبعاد وأرسلها هدية برسالة إهداء ورابط خاص — بلا تسجيل دخول.">
+<meta name="theme-color" content="#fbf4ee">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="باقة من تصميمك">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="باقة من تصميمك">
+<meta property="og:title" content="وصلتك باقة ورد 💐">
+<meta property="og:description" content="افتح الرابط لترى الباقة بثلاثة أبعاد وتدوّرها ٣٦٠ درجة.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="وصلتك باقة ورد 💐">
+<meta name="twitter:description" content="افتح الرابط لترى الباقة بثلاثة أبعاد وتدوّرها ٣٦٠ درجة.">
+<meta name="twitter:image" content="/og.png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* لوحة واحدة ثابتة: بيج ورديّ ناعم. التخطيط: مسرح ثلاثي الأبعاد مع لوحة تحكّم على اليمين، تتحوّل إلى عمود واحد على الهاتف. */
+:root{
+  color-scheme: light;
+  --bg:#fbf4ee;
+  --stage-1:#fffaf6;
+  --stage-2:#efdcd0;
+  --surface:#ffffff;
+  --beige:#eadbc8;
+  --blush:#f7d4da;
+  --accent:#c4717f;
+  --accent-soft:#f3e2e4;
+  --ink:#43342f;
+  --muted:#8d7a71;
+  --line:#ecdfd4;
+  --shadow:0 10px 30px rgba(140,104,92,.13);
+  --radius:16px;
+  --display:"Reem Kufi","Noto Kufi Arabic",system-ui,sans-serif;
+  --body:"Tajawal","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--body);font-size:15px;line-height:1.65;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* ---------- الهيكل ---------- */
+.app{height:100%;display:grid;grid-template-columns:376px 1fr;grid-template-rows:100%}
+@media (max-width:900px){
+  html,body{height:auto;min-height:100%}
+  .app{grid-template-columns:100%;grid-template-rows:auto auto;height:auto;min-height:100%}
+  .stage{order:-1}
+  .panel{border-inline-start:0;border-top:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .hint-rotate{display:none}
+  .types{grid-template-columns:1fr}
+}
+
+/* ---------- لوحة التحكّم ---------- */
+.panel{
+  background:var(--surface);border-inline-start:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:0;
+}
+.panel-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.mark{width:40px;height:40px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9dde2,#d98b9c 70%);
+  display:grid;place-items:center;box-shadow:inset 0 -3px 6px rgba(150,90,100,.25)}
+.mark span{font-family:var(--display);color:#fff;font-size:18px;line-height:1}
+.panel-head h1{font-family:var(--display);font-size:20px;margin:0;font-weight:600;letter-spacing:.2px}
+.panel-head p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.panel-body{overflow-y:auto;padding:4px 20px 20px;flex:1;min-height:0}
+@media (max-width:900px){.panel-body{overflow:visible}}
+
+.sec{padding:18px 0 4px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.sec-title{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.sec-title .num{width:22px;height:22px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  font-size:12px;font-weight:700;display:grid;place-items:center;font-family:var(--body)}
+.sec-title h2{font-family:var(--display);font-size:15.5px;margin:0;font-weight:600}
+.sec-title .hint{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+
+/* شرائح الأنواع */
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.type .glyph{filter:drop-shadow(0 1px 2px rgba(140,110,100,.18))}
+.type{
+  display:flex;align-items:center;gap:9px;padding:9px 11px;background:#fdfaf7;
+  border:1.5px solid var(--line);border-radius:13px;text-align:start;transition:.16s;
+}
+.type:hover{border-color:var(--blush)}
+.type[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 2px 10px rgba(196,113,127,.14)}
+.type .glyph{flex:none;width:26px;height:26px}
+.type b{font-size:13.5px;font-weight:500;display:block}
+.type small{font-size:11px;color:var(--muted);display:block;line-height:1.3}
+
+/* عيّنات الألوان */
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sw{
+  width:34px;height:34px;border-radius:50%;border:2px solid #fff;padding:0;
+  box-shadow:0 0 0 1.5px var(--line),0 2px 5px rgba(120,90,80,.14);transition:.14s;position:relative;
+}
+.sw:hover{transform:translateY(-2px)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--accent),0 3px 8px rgba(196,113,127,.3);transform:translateY(-2px)}
+.sw.wide{width:auto;height:30px;border-radius:15px;padding:0 12px;font-size:12px;display:flex;align-items:center;gap:6px}
+.sw-label{margin-top:8px;font-size:12px;color:var(--muted)}
+
+/* المحدِّد الرقمي */
+.stepper{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fdfaf7;width:fit-content}
+.stepper button{width:36px;height:36px;border:0;background:transparent;font-size:18px;line-height:1;display:grid;place-items:center}
+.stepper button:hover{background:var(--accent-soft);color:var(--accent)}
+.stepper output{min-width:40px;text-align:center;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+
+.btn{
+  border:0;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:500;
+  background:var(--accent);color:#fff;box-shadow:0 3px 12px rgba(196,113,127,.3);transition:.15s;
+}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.ghost{background:#fdf7f4;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);transform:none}
+.btn.block{width:100%;justify-content:center;display:flex;align-items:center;gap:8px}
+
+/* قائمة الباقة */
+.bouquet-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.item{border:1.5px solid var(--line);border-radius:13px;background:#fdfaf7;padding:9px 11px}
+.item-main{display:flex;align-items:center;gap:10px}
+.item .dot{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);padding:0}
+.item .name{font-size:13.5px;font-weight:500;flex:1;min-width:0}
+.item .name small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.item .stepper button{width:30px;height:30px;font-size:16px}
+.item .stepper output{min-width:28px;font-size:14px}
+.icon-btn{width:30px;height:30px;flex:none;border:1.5px solid var(--line);background:#fff;border-radius:9px;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.item-palette{display:none;flex-wrap:wrap;gap:7px;padding-top:10px;margin-top:9px;border-top:1px dashed var(--line)}
+.item.open .item-palette{display:flex}
+.item .item-palette .sw{width:28px;height:28px}
+.empty{border:1.5px dashed var(--line);border-radius:13px;padding:16px;text-align:center;color:var(--muted);font-size:13px;background:#fdfaf7}
+.count-chip{margin-inline-start:auto;font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:20px;padding:2px 10px;font-variant-numeric:tabular-nums}
+
+/* المنزلقات وحقول النصّ */
+.link-btn{margin-inline-start:auto;background:none;border:0;color:var(--accent);font-size:12px;padding:2px 4px;text-decoration:underline}
+.sliders{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.sld{display:grid;grid-template-columns:76px 1fr 44px;align-items:center;gap:8px;font-size:12.5px}
+.sld span{color:var(--muted)}
+.sld output{font-variant-numeric:tabular-nums;font-size:12px;color:var(--accent);text-align:center}
+.sld input[type=range]{-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;background:var(--accent-soft);outline:none}
+.sld input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--accent);
+  border:2.5px solid #fff;box-shadow:0 1px 4px rgba(150,100,110,.4);cursor:pointer}
+.sld input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:2.5px solid #fff;cursor:pointer}
+.fld{display:block;margin-bottom:10px;font-size:12.5px;color:var(--muted)}
+.fld span{display:block;margin-bottom:5px}
+.fld input{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fdfaf7;font:inherit;font-size:13.5px;color:var(--ink)}
+.fld input:focus{border-color:var(--accent);outline:none}
+#selSec{background:linear-gradient(180deg,#fff7f8,#fdfaf7);border-radius:14px;padding:12px 14px 14px;margin-top:14px;border:1.5px solid var(--accent-soft)}
+#selSec .sec-title .num{background:var(--accent);color:#fff}
+.pickhint{position:absolute;top:60px;inset-inline-start:16px;font-size:12px;color:#9a857b;background:rgba(255,255,255,.7);
+  padding:4px 10px;border-radius:14px;pointer-events:none}
+
+/* شرائح التزيين */
+.chips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chip{padding:9px 7px;background:#fdfaf7;border:1.5px solid var(--line);border-radius:13px;display:grid;gap:2px;text-align:center;transition:.15s}
+.chip:hover{border-color:var(--blush)}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.chip b{font-size:12.5px;font-weight:500}
+.chip small{font-size:10.5px;color:var(--muted);line-height:1.3}
+.chip[aria-pressed="true"] small{color:var(--accent)}
+.sw.custom{box-shadow:0 0 0 1.5px var(--line),0 2px 5px rgba(120,90,80,.14)}
+.sw.custom::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:700;
+  text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.sw.custom.on::after{content:"✓";font-size:14px}
+
+/* أشكال التغليف */
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.shape{padding:8px 4px 6px;background:#fdfaf7;border:1.5px solid var(--line);border-radius:13px;display:grid;justify-items:center;gap:4px;transition:.15s}
+.shape:hover{border-color:var(--blush)}
+.shape[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.shape svg{width:30px;height:30px}
+.shape span{font-size:11.5px}
+
+.actions{display:flex;flex-direction:column;gap:9px;padding:18px 0 6px}
+
+/* ---------- المسرح ---------- */
+.stage{position:relative;min-height:0;background:
+  radial-gradient(120% 100% at 50% 8%,var(--stage-1) 0%,#f8ebe3 45%,var(--stage-2) 100%);
+  overflow:hidden}
+@media (max-width:900px){.stage{height:58vh;min-height:360px}}
+#view{display:block;width:100%;height:100%;touch-action:none}
+.stage-top{position:absolute;top:14px;inset-inline:14px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.82);backdrop-filter:blur(6px);border:1px solid rgba(236,223,212,.9);
+  border-radius:20px;padding:5px 13px;font-size:12.5px;box-shadow:var(--shadow);pointer-events:auto}
+.badge b{font-weight:700;font-variant-numeric:tabular-nums}
+.tools{position:absolute;bottom:16px;inset-inline-start:16px;display:flex;gap:7px;background:rgba(255,255,255,.82);
+  backdrop-filter:blur(6px);border:1px solid rgba(236,223,212,.9);border-radius:14px;padding:6px;box-shadow:var(--shadow);flex-wrap:wrap}
+.tools button{width:34px;height:34px;border:0;background:transparent;border-radius:9px;display:grid;place-items:center;font-size:15px}
+.tools button:hover{background:var(--accent-soft);color:var(--accent)}
+.tools button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.tools .sep{width:1px;background:var(--line);margin:4px 2px}
+.hint-rotate{position:absolute;bottom:20px;inset-inline-end:18px;font-size:12px;color:#9a857b;pointer-events:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--muted);text-align:center;padding:24px}
+
+/* ---------- نافذة الصورة ---------- */
+.modal{position:fixed;inset:0;background:rgba(67,52,47,.42);backdrop-filter:blur(3px);display:none;place-items:center;padding:18px;z-index:40}
+.modal.open{display:grid}
+.modal-card{background:var(--surface);border-radius:20px;box-shadow:0 20px 60px rgba(90,60,55,.3);max-width:560px;width:100%;
+  max-height:92vh;overflow:auto;padding:20px}
+.modal-card h3{font-family:var(--display);margin:0 0 4px;font-size:18px;font-weight:600}
+.modal-card p{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.modal-card img{width:100%;border-radius:14px;border:1px solid var(--line);background:#fdf6f1}
+.modal-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:fit-content;max-width:88%;background:#43342f;color:#fff;
+  padding:10px 18px;border-radius:22px;font-size:13.5px;box-shadow:0 8px 24px rgba(60,40,36,.3);opacity:0;transform:translateY(12px);
+  transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important}}
+
+/* ===== الهدية ===== */
+.btn.gift{background:linear-gradient(135deg,#c4717f,#a8566c);color:#fff}
+.gift-modal .modal-card{max-width:640px}
+.gstep{display:none}.gstep.on{display:block}
+.fld textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fdfaf7;
+  font:inherit;font-size:13.5px;color:var(--ink);resize:vertical;min-height:76px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.designs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.dsg{border:1.5px solid var(--line);background:#fdf7f4;border-radius:12px;padding:7px 12px;font:inherit;font-size:12.5px;
+  color:var(--muted);cursor:pointer;transition:.18s}
+.dsg[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:#fdeef1}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sh{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:12px;padding:9px 13px;
+  font-size:12.5px;font-weight:600;color:#fff;background:#8d7a71;transition:.18s}
+.sh:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.sh.wa{background:#25a366}.sh.tg{background:#2d9fd9}.sh.x{background:#2b2b2b}.sh.fb{background:#3b5a9a}
+.sh.ml{background:#9a7f72}
+.linkbox{display:flex;gap:8px;margin-top:6px}
+.linkbox input{flex:1;min-width:0;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;
+  background:#fdfaf7;font:inherit;font-size:12px;color:var(--muted);direction:ltr;text-align:left}
+.note{font-size:12px;color:var(--muted);background:#fdf3ee;border:1px solid var(--line);border-radius:12px;
+  padding:9px 12px;margin-top:12px;line-height:1.75}
+.sw-inline{display:flex;align-items:center;gap:10px;margin:2px 0 10px;font-size:12.5px;color:var(--muted)}
+
+/* ===== وضع الاستلام ===== */
+body.gift-mode aside.panel{display:none}
+body.gift-mode .app{grid-template-columns:100%}
+body.gift-mode .stage{height:100%;min-height:100vh}
+body.gift-mode .pickhint,body.gift-mode .stage-top{display:none}
+body.gift-mode .hint-rotate{opacity:.85}
+.reveal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;padding:26px;
+  background:radial-gradient(120% 100% at 50% 0%,#fff9f5 0%,#f6e4de 55%,#eccfc8 100%);
+  transition:opacity .9s ease,transform .9s ease}
+.reveal[hidden]{display:none}
+.gift-msg[hidden]{display:none}
+.reveal.gone{opacity:0;transform:scale(1.06);pointer-events:none}
+.reveal-inner{position:relative;z-index:2;max-width:460px}
+.rv-mark{width:58px;height:58px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#f3c0cb,#c4717f);color:#fff;font-size:26px;
+  box-shadow:0 12px 30px rgba(170,100,115,.35);animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.rv-to{font-size:14px;color:#9a7f72;margin:0 0 6px;letter-spacing:.02em}
+.rv-title{font-family:var(--display);font-size:clamp(26px,5vw,38px);margin:0 0 8px;color:#5c4039;font-weight:600}
+.rv-from{font-size:14.5px;color:#8d7a71;margin:0 0 22px}
+.rv-open{padding:13px 30px;font-size:14.5px}
+.rv-hint{font-size:12px;color:#a9948b;margin-top:14px}
+.petal{position:absolute;top:-8%;border-radius:60% 0 60% 0;opacity:.75;pointer-events:none;
+  animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0)}100%{transform:translate3d(var(--dx),112vh,0) rotate(540deg)}}
+.gift-msg{position:absolute;inset-inline:0;bottom:0;z-index:30;display:flex;flex-direction:column;align-items:center;
+  gap:10px;padding:0 16px 18px;pointer-events:none;opacity:0;transform:translateY(18px);
+  transition:opacity 1.1s ease,transform 1.1s ease}
+.gift-msg.in{opacity:1;transform:none}
+.gm-card{pointer-events:auto;max-width:440px;width:100%;background:rgba(255,252,249,.93);backdrop-filter:blur(6px);
+  border:1px solid rgba(196,113,127,.3);border-radius:20px;padding:18px 22px;text-align:center;
+  box-shadow:0 18px 44px rgba(120,80,75,.22)}
+.gm-orn{width:46px;height:1px;background:linear-gradient(90deg,transparent,#c4717f,transparent);margin:0 auto 10px}
+.gm-to{font-size:12.5px;color:#9a7f72;margin:0 0 6px}
+.gm-text{font-family:var(--display);font-size:clamp(16px,2.6vw,21px);line-height:1.85;color:#5c4039;margin:0;font-weight:500}
+.gm-from{font-size:13px;color:#8d7a71;margin:10px 0 0}
+.gm-actions{pointer-events:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- لوحة التحكّم -->
+  <aside class="panel">
+    <div class="panel-head">
+      <div class="mark"><span>ور</span></div>
+      <div>
+        <h1>باقة من تصميمك</h1>
+        <p>اختَر الورود والتغليف، وشاهد الباقة تتكوّن أمامك</p>
+      </div>
+    </div>
+
+    <div class="panel-body">
+
+      <section class="sec">
+        <div class="sec-title"><span class="num">١</span><h2>اختَر نوع الورد</h2></div>
+        <div class="types" id="types"></div>
+        <p class="sw-label" id="colorLabel">لون الورد</p>
+        <div class="swatches" id="typeColors"></div>
+        <div class="row">
+          <div class="stepper" role="group" aria-label="عدد الورود المضافة">
+            <button type="button" id="cntMinus" aria-label="إنقاص العدد">−</button>
+            <output id="cntOut" aria-live="polite">7</output>
+            <button type="button" id="cntPlus" aria-label="زيادة العدد">+</button>
+          </div>
+          <button class="btn" id="addBtn" type="button">أضِف إلى الباقة</button>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-title"><span class="num">٢</span><h2>مكوّنات باقتك</h2>
+          <span class="count-chip" id="totalChip">٠ وردة</span></div>
+        <div class="bouquet-list" id="list"></div>
+      </section>
+
+      <section class="sec" id="selSec" hidden>
+        <div class="sec-title"><span class="num">✦</span><h2 id="selTitle">الوردة المحدّدة</h2>
+          <button class="link-btn" id="selClose" type="button">إلغاء التحديد</button></div>
+        <div class="sliders" id="selSliders"></div>
+        <button class="btn ghost block" id="selReset" type="button">إعادة ضبط هذه الوردة</button>
+      </section>
+
+      <section class="sec">
+        <div class="sec-title"><span class="num">٣</span><h2>شكل الباقة</h2></div>
+        <div class="shapes" id="bouquetShapes"></div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-title"><span class="num">٤</span><h2>التزيين الأخضر</h2></div>
+        <div class="chips" id="decor"></div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-title"><span class="num">٥</span><h2>التغليف</h2></div>
+        <div class="shapes" id="shapes"></div>
+        <p class="sw-label">لون التغليف</p>
+        <div class="swatches" id="wrapColors"></div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-title"><span class="num">٦</span><h2>شريط التزيين</h2></div>
+        <div class="swatches" id="ribbonColors"></div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-title"><span class="num">٧</span><h2>بطاقة الإهداء</h2>
+          <button class="link-btn" id="cardToggle" type="button" aria-pressed="true">مفعّلة</button></div>
+        <label class="fld"><span>نصّ البطاقة</span>
+          <input type="text" id="cardText" maxlength="60" placeholder="كل عام وأنتِ بخير"></label>
+        <label class="fld"><span>التوقيع (اختياري)</span>
+          <input type="text" id="cardSign" maxlength="28" placeholder="من: ..."></label>
+        <p class="sw-label">لون البطاقة</p>
+        <div class="swatches" id="cardColors"></div>
+      </section>
+
+      <div class="actions">
+        <button class="btn block" id="saveBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          حفظ التصميم كصورة
+        </button>
+        <button class="btn gift block" id="giftBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          إرسال الباقة كهدية
+        </button>
+        <button class="btn ghost block" id="resetBtn" type="button">إعادة التصميم من البداية</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- المسرح ثلاثي الأبعاد -->
+  <main class="stage" id="stage">
+    <canvas id="view" aria-label="عرض ثلاثي الأبعاد للباقة"></canvas>
+    <div class="stage-top">
+      <div class="badge" id="stageBadge">باقتك: <b id="badgeCount">٠</b> وردة</div>
+      <div class="badge" id="stageMix">—</div>
+    </div>
+    <div class="tools" role="group" aria-label="أدوات العرض">
+      <button type="button" id="rotR" aria-label="تدوير يمينًا">⟲</button>
+      <button type="button" id="rotL" aria-label="تدوير يسارًا">⟳</button>
+      <span class="sep"></span>
+      <button type="button" id="zIn" aria-label="تكبير">+</button>
+      <button type="button" id="zOut" aria-label="تصغير">−</button>
+      <span class="sep"></span>
+      <button type="button" id="autoBtn" aria-pressed="false" aria-label="تدوير تلقائي">↻</button>
+      <button type="button" id="resetView" aria-label="إعادة ضبط العرض">⌂</button>
+    </div>
+    <p class="pickhint">انقر على أي وردة لتحريكها أو تغيير حجمها</p>
+    <p class="hint-rotate">اسحب للتدوير ٣٦٠° · عجلة الفأرة أو إصبعان للتكبير</p>
+    <div class="gift-msg" id="giftMsg" hidden>
+      <div class="gm-card" id="gmCard">
+        <div class="gm-orn"></div>
+        <p class="gm-to" id="gmTo"></p>
+        <p class="gm-text" id="gmText"></p>
+        <p class="gm-from" id="gmFrom"></p>
+      </div>
+      <div class="gm-actions">
+        <button class="btn ghost" id="gmSave" type="button">حفظ الصورة</button>
+        <button class="btn ghost" id="gmMine" type="button">صمّم باقتك أنت أيضًا</button>
+      </div>
+    </div>
+    <div class="loading" id="loading">يُحمّل مشهد الباقة…</div>
+  </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">صورة باقتك</h3>
+    <p id="modalNote">إن لم يبدأ التنزيل تلقائيًا، اضغط على الصورة مطوّلًا في الهاتف، أو بالزر الأيمن في الكمبيوتر، ثم اختر «حفظ الصورة».</p>
+    <img id="shotImg" alt="صورة الباقة التي صمّمتها">
+    <div class="modal-actions">
+      <button class="btn" id="dlBtn" type="button">تنزيل الصورة</button>
+      <button class="btn ghost" id="copyBtn" type="button">نسخ الصورة</button>
+      <button class="btn ghost" id="closeModal" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal gift-modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+  <div class="modal-card">
+    <h3 id="giftTitle">إرسال الباقة كهدية</h3>
+
+    <div class="gstep on" id="gs1">
+      <p>كل الحقول اختيارية — أرسل الباقة برسالة أو بدونها.</p>
+      <label class="fld"><span>رسالة الإهداء (اختيارية)</span>
+        <textarea id="gMsg" maxlength="200" placeholder="اكتب كلمة من القلب… أو اتركها فارغة"></textarea></label>
+      <div class="grid2">
+        <label class="fld"><span>إلى (اختياري)</span>
+          <input type="text" id="gTo" maxlength="28" placeholder="اسم المستلم"></label>
+        <label class="fld"><span>من (اختياري)</span>
+          <input type="text" id="gFrom" maxlength="28" placeholder="اسمك"></label>
+      </div>
+      <p class="sw-label">تصميم البطاقة</p>
+      <div class="designs" id="gDesigns"></div>
+      <p class="sw-label">لون البطاقة</p>
+      <div class="swatches" id="gColors"></div>
+      <div class="modal-actions">
+        <button class="btn" id="gPreview" type="button">معاينة الهدية</button>
+        <button class="btn ghost" id="gClose1" type="button">إلغاء</button>
+      </div>
+    </div>
+
+    <div class="gstep" id="gs2">
+      <p id="gPrevNote">هكذا ستصل الهدية — راجعها قبل الإرسال.</p>
+      <img id="gImg" alt="معاينة الهدية">
+      <div class="sw-inline"><label><input type="checkbox" id="gWithMsg" checked> إظهار رسالة الإهداء على الصورة</label></div>
+      <div class="modal-actions">
+        <button class="btn" id="gSend" type="button">إرسال الهدية</button>
+        <button class="btn ghost" id="gBack" type="button">رجوع للتعديل</button>
+      </div>
+    </div>
+
+    <div class="gstep" id="gs3">
+      <p>هديتك جاهزة. شاركها بالرابط أو بالصورة.</p>
+      <p class="sw-label">رابط الهدية</p>
+      <div class="linkbox">
+        <input type="text" id="gLink" readonly>
+        <button class="btn ghost" id="gCopy" type="button">نسخ</button>
+      </div>
+      <div class="share-row" id="gShare"></div>
+      <div class="modal-actions">
+        <button class="btn" id="gDl" type="button">تنزيل الصورة بجودة عالية</button>
+        <button class="btn ghost" id="gShareImg" type="button" hidden>مشاركة الصورة</button>
+        <button class="btn ghost" id="gCopyImg" type="button">نسخ الصورة</button>
+        <button class="btn ghost" id="gClose3" type="button">إغلاق</button>
+      </div>
+      <p class="note" id="gNote"></p>
+    </div>
+  </div>
+</div>
+
+<div class="reveal" id="reveal" hidden>
+  <div class="rv-petals" id="rvPetals" aria-hidden="true"></div>
+  <div class="reveal-inner">
+    <div class="rv-mark">❤</div>
+    <p class="rv-to" id="rvTo"></p>
+    <h2 class="rv-title">وصلتك باقة ورد</h2>
+    <p class="rv-from" id="rvFrom"></p>
+    <button class="btn rv-open" id="rvOpen" type="button">افتح الهدية</button>
+    <p class="rv-hint">باقة مصمّمة خصّيصًا لك — يمكنك تدويرها ٣٦٠°</p>
+  </div>
+</div>
+
+<input type="color" id="colorInput" class="sr" aria-label="اختيار لون مخصّص" value="#e59ab0">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="three-bundle.js" onerror="window.__threeFailed=true"></script>
+<script src="app.js"></script>
+</body>
+</html>
