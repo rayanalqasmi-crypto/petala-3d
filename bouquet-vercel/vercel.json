@@ -3,7 +3,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/g/:id", "destination": "/index.html" }
+    { "source": "/g/:id", "destination": "/" }
   ],
   "headers": [
     {
