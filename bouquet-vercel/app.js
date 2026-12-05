@@ -505,7 +505,7 @@
   function loadModels(done) {
     if (!window.GLTFLoader || !window.fetch) { done(); return; }
     if (location.protocol !== "http:" && location.protocol !== "https:") { done(); return; }
-    var base = "models/";
+    var base = "/models/";
     fetch(base + "manifest.json").then(function (r) {
       return r.ok ? r.json() : null;
     }).then(function (man) {
@@ -2051,7 +2051,7 @@
     return out;
   }
   function openSave(preCanvas) {
-    var canvas = preCanvas || snapshot();
+    var canvas = (preCanvas && preCanvas.toDataURL) ? preCanvas : snapshot();
     el("shotImg").src = canvas.toDataURL("image/png");
     el("modal").classList.add("open");
     el("closeModal").focus();
@@ -2229,6 +2229,52 @@
       } else fail();
     } catch (e) { fail(); }
   }
+  function giftIdFromPath() {
+    var m = (location.pathname || "").match(/^\/g\/([1-9A-HJ-NP-Za-km-z]{6,16})\/?$/);
+    return m ? m[1] : null;
+  }
+  function stripTracking() {                       /* إزالة utm_source وأخواتها من الرابط */
+    try {
+      if (!location.search || !window.history || !history.replaceState) return;
+      var keep = [], changed = false;
+      location.search.replace(/^\?/, "").split("&").forEach(function (kv) {
+        if (!kv) return;
+        var k = kv.split("=")[0].toLowerCase();
+        if (/^(utm_|fbclid|gclid|igshid|mc_eid|ref_src)/.test(k)) { changed = true; return; }
+        keep.push(kv);
+      });
+      if (changed) {
+        history.replaceState(null, "",
+          location.pathname + (keep.length ? "?" + keep.join("&") : "") + (location.hash || ""));
+      }
+    } catch (e) { }
+  }
+  function fetchGift(id, ok, fail) {
+    var pre = window.__giftPre;                  /* الطلب بدأ في <head> قبل تحميل المحرّك */
+    if (pre && pre.id === id && pre.p) {
+      window.__giftPre = null;
+      pre.p.then(function (r) { routeGift(r, ok, fail); })
+        .catch(function () { fail("network", "تعذّر الاتصال بالخادم — تحقّق من اتصالك بالإنترنت ثم أعد المحاولة"); });
+      return;
+    }
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var opt = ctrl ? { signal: ctrl.signal } : {};
+    fetch("/api/gifts/" + encodeURIComponent(id), opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { st: r.status, body: j }; });
+    }).then(function (r) {
+      clearTimeout(timer);
+      routeGift(r, ok, fail);
+    }).catch(function () {
+      clearTimeout(timer);
+      fail("network", "تعذّر الاتصال بالخادم — تحقّق من اتصالك بالإنترنت ثم أعد المحاولة");
+    });
+  }
+  function routeGift(r, ok, fail) {
+    if (r.st === 200 && r.body && r.body.gift) ok(r.body.gift);
+    else if (r.st === 404) fail("not_found", (r.body && r.body.message) || "لم نعثر على هذه الهدية — تأكّد من الرابط");
+    else fail("server", (r.body && r.body.message) || "تعذّر فتح الهدية الآن — أعد المحاولة بعد قليل");
+  }
   function giftCode() {
     var h = (location.hash || "").replace(/^#/, "");
     return /^g[zj][a-z2-7]{16,}$/.test(h) ? h : null;
@@ -2238,7 +2284,7 @@
   }
 
   /* ============ الهدية: الواجهة ============ */
-  var giftImgCanvas = null, giftBlob = null, giftCodeNow = "";
+  var giftCache = { sig: "", url: "" }, giftTypeTimer = null;         /* لا تُنشأ هدية جديدة عند تكرار النسخ */
 
   function renderGiftUI() {
     var box = el("gDesigns");
@@ -2259,15 +2305,23 @@
     });
   }
   function giftStep(n) {
-    ["gs1", "gs2", "gs3"].forEach(function (id, i) {
-      el(id).classList.toggle("on", i === n - 1);
-    });
+    el("gs1").classList.toggle("on", n === 1);
+    el("gs2").classList.toggle("on", n === 2);
+  }
+  function giftError(msg) {
+    var e = el("gErr");
+    if (!msg) { e.hidden = true; e.textContent = ""; return; }
+    e.hidden = false;
+    e.textContent = msg;
   }
   function openGiftModal() {
     el("gMsg").value = state.gift.msg;
     el("gTo").value = state.gift.to;
     el("gFrom").value = state.gift.from;
     renderGiftUI();
+    giftError("");
+    el("gCopied").hidden = true;
+    el("gCopied").classList.remove("show");
     giftStep(1);
     el("giftModal").classList.add("open");
     el("gMsg").focus();
@@ -2280,7 +2334,7 @@
     state.gift.msg = el("gMsg").value.trim().slice(0, 200);
     state.gift.to = el("gTo").value.trim().slice(0, 28);
     state.gift.from = el("gFrom").value.trim().slice(0, 28);
-    /* لا تظهر بطاقة فارغة إطلاقًا */
+    /* لا بطاقة فارغة ولا نصّ افتراضي: البطاقة تظهر فقط إن كتب المستخدم شيئًا */
     state.card.on = !!(state.gift.msg || state.gift.to || state.gift.from);
     state.card.text = state.gift.msg.slice(0, 60);
     state.card.sign = state.gift.from ? "من: " + state.gift.from : "";
@@ -2338,107 +2392,83 @@
     }
     return out;
   }
-  function refreshGiftPreview(hd, cb) {
-    var withMsg = el("gWithMsg").checked;
-    giftImgCanvas = composeGift(withMsg, !!hd);
-    el("gImg").src = giftImgCanvas.toDataURL("image/png");
-    giftBlob = null;
-    if (giftImgCanvas.toBlob) giftImgCanvas.toBlob(function (b) { giftBlob = b; if (cb) cb(); }, "image/png");
-    else if (cb) cb();
-  }
-  function shareText() {
-    var who = state.gift.to ? " إلى " + state.gift.to : "";
-    var m = state.gift.msg ? " — " + state.gift.msg : "";
-    return "باقة ورد" + who + m;
-  }
-  function buildShareRow(url) {
-    var row = el("gShare");
-    row.innerHTML = "";
-    var txt = shareText();
-    var links = [
-      { c: "wa", t: "واتساب", u: "https://wa.me/?text=" + encodeURIComponent(txt + "\n" + url) },
-      { c: "tg", t: "تيليجرام", u: "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(txt) },
-      { c: "x", t: "إكس", u: "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url) },
-      { c: "fb", t: "فيسبوك", u: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) },
-      { c: "ml", t: "بريد", u: "mailto:?subject=" + encodeURIComponent("باقة ورد لك") + "&body=" + encodeURIComponent(txt + "\n" + url) }
-    ];
-    links.forEach(function (L) {
-      var a = document.createElement("a");
-      a.className = "sh " + L.c;
-      a.href = L.u;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = L.t;
-      row.appendChild(a);
+  /* ===== إنشاء رابط الهدية القصير عبر الخادم ===== */
+  function shortURL(path) { return location.origin + path; }
+
+  function postGift(payload, ok, fail) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var opt = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ gift: payload })
+    };
+    if (ctrl) opt.signal = ctrl.signal;
+    fetch("/api/gifts", opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j }; });
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (r.ok && r.body && r.body.path) ok(r.body);
+      else fail(r.body && r.body.message ? r.body.message : "تعذّر حفظ الهدية الآن — أعد المحاولة بعد قليل");
+    }).catch(function () {
+      clearTimeout(timer);
+      fail("تعذّر الاتصال بالخادم — تحقّق من الإنترنت ثم أعد المحاولة");
     });
-    if (navigator.share) {
-      var b = document.createElement("a");
-      b.className = "sh";
-      b.href = "#";
-      b.textContent = "مشاركة…";
-      b.addEventListener("click", function (e) {
-        e.preventDefault();
-        navigator.share({ title: "باقة ورد", text: txt, url: url }).catch(function () { });
-      });
-      row.appendChild(b);
-    }
   }
+
+  function busy(btn, on, label) {
+    btn.setAttribute("aria-busy", on ? "true" : "false");
+    btn.innerHTML = on ? '<span class="spin"></span>' + label : label;
+  }
+
   function sendGift() {
-    packGift(function (code) {
-      giftCodeNow = code;
-      var url = giftURL(code);
-      el("gLink").value = url;
-      buildShareRow(url);
-      var framed = false;
-      try { framed = window.top !== window.self; } catch (e) { framed = true; }
-      el("gNote").textContent = framed
-        ? "الرابط يحمل الباقة كاملة بداخله ولا يحتاج أي خادم أو تسجيل دخول. داخل نافذة المعاينة قد لا يُفتح الرابط من الخارج؛ لتعمل الروابط الدائمة مع الجميع انشر نسخة الموقع على أي استضافة ثابتة (GitHub Pages أو Netlify مثلًا) وشارك رابطها."
-        : "الرابط يحمل الباقة والرسالة بداخله — يعمل لدى أي شخص يفتحه، بلا خادم وبلا تسجيل دخول. احتفظ به كما هو دون اقتطاع.";
-      giftStep(3);
-      refreshGiftPreview(false);
+    readGiftFields();
+    giftError("");
+    var payload = giftPayload();
+    var sig = JSON.stringify(payload);
+    if (giftCache.sig === sig && giftCache.url) {      /* نفس الباقة: نفس الرابط */
+      showGiftLink(giftCache.url);
+      return;
+    }
+    var btn = el("gSend");
+    busy(btn, true, "جارٍ تجهيز هديتك…");
+    postGift(payload, function (body) {
+      busy(btn, false, "إنشاء رابط الهدية");
+      giftCache = { sig: sig, url: shortURL(body.path) };
+      showGiftLink(giftCache.url);
+    }, function (msg) {
+      busy(btn, false, "إنشاء رابط الهدية");
+      giftError(msg);
     });
   }
-  function canShareImage() {
-    return !!(navigator.share && navigator.canShare && window.File);
+  function showGiftLink(url) {
+    el("gLink").value = url;
+    el("gLinkText").textContent = url;
+    var ok = el("gCopied");
+    ok.hidden = true; ok.classList.remove("show");
+    giftStep(2);
+    el("gCopy").focus();
   }
-  function shareGiftImage() {
-    refreshGiftPreview(true, function () {
-      if (!giftBlob) { toast("تعذّر تجهيز الصورة"); return; }
+  function copyGiftLink() {
+    var url = el("gLink").value, ok = el("gCopied");
+    function done() {
+      ok.hidden = false;
+      requestAnimationFrame(function () { ok.classList.add("show"); });
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(legacyCopy);
+    } else legacyCopy();
+    function legacyCopy() {
       try {
-        var f = new File([giftBlob], "هدية-باقة.png", { type: "image/png" });
-        if (navigator.canShare({ files: [f] })) {
-          navigator.share({
-            files: [f],
-            title: "باقة ورد",
-            text: shareText() + "\n" + el("gLink").value
-          }).catch(function () { });
-          return;
-        }
+        var i = el("gLink");
+        i.classList.remove("sr");
+        i.select(); i.setSelectionRange(0, 99999);
+        var okc = document.execCommand("copy");
+        i.classList.add("sr");
+        if (okc) { done(); return; }
       } catch (e) { }
-      downloadGift();
-    });
-  }
-  function downloadGift() {
-    refreshGiftPreview(true, function () {
-      var name = "هدية-باقة.png";
-      if (window.claude && window.claude.use) {
-        window.claude.use("downloads").then(function (dl) {
-          if (dl && giftBlob) {
-            dl.save({ filename: name, data: giftBlob })
-              .then(function () { toast("تم حفظ صورة الهدية بجودة عالية"); })
-              .catch(function () { giftAnchor(name); });
-          } else giftAnchor(name);
-        }).catch(function () { giftAnchor(name); });
-      } else giftAnchor(name);
-    });
-  }
-  function giftAnchor(name) {
-    try {
-      var a = document.createElement("a");
-      a.href = el("gImg").src; a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
-      toast("إن لم يبدأ التنزيل، اضغط على الصورة مطوّلًا لحفظها");
-    } catch (e) { toast("اضغط على الصورة مطوّلًا لحفظها"); }
+      toast("انسخ الرابط يدويًا من الصندوق أعلاه");
+    }
   }
 
   /* ============ استلام الهدية ============ */
@@ -2508,8 +2538,24 @@
     dirty = true;
   }
   function leaveGiftMode() {
-    location.hash = "";
-    location.reload();
+    location.href = location.origin + "/";
+  }
+  function showGiftError(kind, msg, retry) {
+    el("loading").style.display = "none";
+    el("reveal").hidden = true;
+    var box = el("giftErr");
+    el("geTitle").textContent = kind === "not_found" ? "رابط الهدية غير صحيح" : "تعذّر فتح الهدية";
+    el("geMsg").textContent = msg;
+    var r = el("geRetry");
+    r.hidden = !retry;
+    r.onclick = retry || null;
+    box.hidden = false;
+    document.body.classList.add("gift-mode");
+  }
+  function loadingText(t) {
+    var n = el("loadingText");
+    if (n) n.textContent = t; else el("loading").textContent = t;
+    el("loading").style.display = "";
   }
 
   /* ============ الربط ============ */
@@ -2559,50 +2605,24 @@
       renderCardUI();
       apply();
     });
-    el("saveBtn").addEventListener("click", openSave);
+    el("saveBtn").addEventListener("click", function () { openSave(); });   /* بلا تمرير حدث النقر */
     el("giftBtn").addEventListener("click", openGiftModal);
     el("gClose1").addEventListener("click", closeGiftModal);
-    el("gClose3").addEventListener("click", closeGiftModal);
-    el("gPreview").addEventListener("click", function () {
-      readGiftFields();
-      giftStep(2);
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () { refreshGiftPreview(false); });
-      });
-    });
-    el("gBack").addEventListener("click", function () { giftStep(1); });
-    el("gWithMsg").addEventListener("change", function () { refreshGiftPreview(false); });
+    el("gClose2").addEventListener("click", closeGiftModal);
     el("gSend").addEventListener("click", sendGift);
-    el("gDl").addEventListener("click", downloadGift);
-    if (canShareImage()) {
-      el("gShareImg").hidden = false;
-      el("gShareImg").addEventListener("click", shareGiftImage);
-    }
-    el("gCopyImg").addEventListener("click", function () {
-      if (!navigator.clipboard || !window.ClipboardItem || !giftBlob) {
-        toast("النسخ غير مدعوم هنا — نزّل الصورة بدلًا من ذلك"); return;
-      }
-      navigator.clipboard.write([new ClipboardItem({ "image/png": giftBlob })])
-        .then(function () { toast("نُسخت صورة الهدية"); })
-        .catch(function () { toast("تعذّر النسخ — نزّل الصورة بدلًا من ذلك"); });
-    });
-    el("gCopy").addEventListener("click", function () {
-      var inp = el("gLink");
-      inp.select();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(inp.value)
-          .then(function () { toast("نُسخ رابط الهدية"); })
-          .catch(function () { toast("حدّد الرابط وانسخه يدويًا"); });
-      } else {
-        try { document.execCommand("copy"); toast("نُسخ رابط الهدية"); }
-        catch (e) { toast("حدّد الرابط وانسخه يدويًا"); }
-      }
+    el("gCopy").addEventListener("click", copyGiftLink);
+    ["gMsg", "gTo", "gFrom"].forEach(function (id) {          /* معاينة حيّة على المجسّم */
+      el(id).addEventListener("input", function () {
+        clearTimeout(giftTypeTimer);
+        giftTypeTimer = setTimeout(readGiftFields, 260);
+      });
     });
     el("giftModal").addEventListener("click", function (e) {
       if (e.target === el("giftModal")) closeGiftModal();
     });
     el("rvOpen").addEventListener("click", playReveal);
     el("gmMine").addEventListener("click", leaveGiftMode);
+    el("geHome").addEventListener("click", leaveGiftMode);
     el("gmSave").addEventListener("click", function () {
       openSave(composeGift(true, true));          /* الصورة تحمل الرسالة كما وصلت */
     });
@@ -2644,10 +2664,31 @@
       if (!ok) throw new Error("WebGL غير متاح");
       el("loading").style.display = "none";
       setupScene();
-      var code = giftCode();
-      if (code) {
-        el("loading").textContent = "يفتح هديتك…";
-        el("loading").style.display = "";
+      var gid = giftIdFromPath(), code = giftCode();
+      if (gid) {
+        loadingText("يفتح هديتك…");
+        (function load() {
+          fetchGift(gid, function (p) {
+            try {
+              applyPayload(p);
+              el("loading").style.display = "none";
+              el("giftErr").hidden = true;
+              apply(true);
+              enterGiftMode();
+            } catch (e) {
+              showGiftError("not_found", "بيانات هذه الهدية غير مكتملة", null);
+            }
+          }, function (kind, msg) {
+            showGiftError(kind, msg, kind === "not_found" ? null : function () {
+              el("giftErr").hidden = true;
+              document.body.classList.remove("gift-mode");
+              loadingText("يفتح هديتك…");
+              load();
+            });
+          });
+        })();
+      } else if (code) {                      /* روابط الهدايا القديمة (#gz…) تبقى تعمل */
+        loadingText("يفتح هديتك…");
         unpackGift(code, function (p) {
           try {
             applyPayload(p);
@@ -2672,6 +2713,7 @@
     }
   }
 
+  stripTracking();
   bindUI();
   apply(false);
   bootEngine();

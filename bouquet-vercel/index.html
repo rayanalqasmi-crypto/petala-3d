@@ -25,6 +25,18 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/three-bundle.js" as="script">
+<link rel="preload" href="/app.js" as="script">
+<script>
+/* بدء جلب الهدية فورًا بالتوازي مع تحميل المحرّك — يختصر زمن فتح الرابط */
+(function () {
+  var m = (location.pathname || "").match(/^\/g\/([1-9A-HJ-NP-Za-km-z]{6,16})\/?$/);
+  if (!m || !window.fetch) return;
+  window.__giftPre = { id: m[1], p: fetch("/api/gifts/" + m[1]).then(function (r) {
+    return r.json().then(function (j) { return { st: r.status, body: j }; });
+  }) };
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -266,6 +278,7 @@ body.gift-mode .hint-rotate{opacity:.85}
 .gift-msg[hidden]{display:none}
 .reveal.gone{opacity:0;transform:scale(1.06);pointer-events:none}
 .reveal-inner{position:relative;z-index:2;max-width:460px}
+.rv-mark.err{background:linear-gradient(135deg,#e7bfc6,#b3485c);font-family:var(--display)}
 .rv-mark{width:58px;height:58px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
   background:linear-gradient(135deg,#f3c0cb,#c4717f);color:#fff;font-size:26px;
   box-shadow:0 12px 30px rgba(170,100,115,.35);animation:beat 2.4s ease-in-out infinite}
@@ -290,6 +303,29 @@ body.gift-mode .hint-rotate{opacity:.85}
 .gm-text{font-family:var(--display);font-size:clamp(16px,2.6vw,21px);line-height:1.85;color:#5c4039;margin:0;font-weight:500}
 .gm-from{font-size:13px;color:#8d7a71;margin:10px 0 0}
 .gm-actions{pointer-events:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+
+/* ===== نافذة «هديتك جاهزة» ===== */
+.gift-modal .modal-card{max-width:440px;text-align:center}
+.gift-modal #gs1{text-align:right}
+.gift-done{padding:6px 2px 2px}
+.gd-icon{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(135deg,#f0b6c3,#c4717f);box-shadow:0 12px 28px rgba(170,100,115,.3)}
+.gd-title{font-family:var(--display);font-size:20px;color:#5c4039;margin:0 0 6px;font-weight:600}
+.gd-sub{font-size:13.5px;color:var(--muted);margin:0 0 18px}
+.gd-link{direction:ltr;background:#fdf6f1;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;
+  font-size:14px;color:#8a6a62;word-break:break-all;user-select:all;margin-bottom:14px}
+.gd-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.gd-ok{margin:14px 0 0;font-size:13px;color:#2f8f62;opacity:0;transition:opacity .25s}
+.gd-ok.show{opacity:1}
+.gerr{margin:12px 0 0;font-size:13px;color:#b3485c;background:#fdeef1;border:1px solid #f0cdd5;
+  border-radius:12px;padding:10px 12px;line-height:1.7}
+.btn[aria-busy="true"]{opacity:.75;pointer-events:none}
+.spin{display:inline-block;width:14px;height:14px;margin-inline-end:7px;vertical-align:-2px;
+  border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loading .spin{border-color:rgba(160,120,115,.3);border-top-color:#c4717f;width:18px;height:18px;margin:0 0 10px}
+.load-box{display:grid;place-items:center;gap:2px;text-align:center}
 
 </style>
 </head>
@@ -410,11 +446,11 @@ body.gift-mode .hint-rotate{opacity:.85}
         <p class="gm-from" id="gmFrom"></p>
       </div>
       <div class="gm-actions">
-        <button class="btn ghost" id="gmSave" type="button">حفظ الصورة</button>
-        <button class="btn ghost" id="gmMine" type="button">صمّم باقتك أنت أيضًا</button>
+        <button class="btn ghost" id="gmSave" type="button">حفظ الباقة كصورة</button>
+        <button class="btn ghost" id="gmMine" type="button">صمّم باقتك الخاصة</button>
       </div>
     </div>
-    <div class="loading" id="loading">يُحمّل مشهد الباقة…</div>
+    <div class="loading" id="loading"><span class="load-box"><span class="spin"></span><span id="loadingText">يُحمّل مشهد الباقة…</span></span></div>
   </main>
 </div>
 
@@ -433,9 +469,9 @@ body.gift-mode .hint-rotate{opacity:.85}
 
 <div class="modal gift-modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
   <div class="modal-card">
-    <h3 id="giftTitle">إرسال الباقة كهدية</h3>
 
     <div class="gstep on" id="gs1">
+      <h3 id="giftTitle">إرسال الباقة كهدية</h3>
       <p>كل الحقول اختيارية — أرسل الباقة برسالة أو بدونها.</p>
       <label class="fld"><span>رسالة الإهداء (اختيارية)</span>
         <textarea id="gMsg" maxlength="200" placeholder="اكتب كلمة من القلب… أو اتركها فارغة"></textarea></label>
@@ -450,36 +486,40 @@ body.gift-mode .hint-rotate{opacity:.85}
       <p class="sw-label">لون البطاقة</p>
       <div class="swatches" id="gColors"></div>
       <div class="modal-actions">
-        <button class="btn" id="gPreview" type="button">معاينة الهدية</button>
+        <button class="btn" id="gSend" type="button">إنشاء رابط الهدية</button>
         <button class="btn ghost" id="gClose1" type="button">إلغاء</button>
       </div>
+      <p class="gerr" id="gErr" hidden></p>
     </div>
 
     <div class="gstep" id="gs2">
-      <p id="gPrevNote">هكذا ستصل الهدية — راجعها قبل الإرسال.</p>
-      <img id="gImg" alt="معاينة الهدية">
-      <div class="sw-inline"><label><input type="checkbox" id="gWithMsg" checked> إظهار رسالة الإهداء على الصورة</label></div>
-      <div class="modal-actions">
-        <button class="btn" id="gSend" type="button">إرسال الهدية</button>
-        <button class="btn ghost" id="gBack" type="button">رجوع للتعديل</button>
+      <div class="gift-done">
+        <div class="gd-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        </div>
+        <h3 class="gd-title">هديتك جاهزة للإرسال 💐</h3>
+        <p class="gd-sub">باقة من تصميمك، لشخص مميز في حياتك</p>
+        <div class="gd-link"><span id="gLinkText"></span></div>
+        <input type="text" id="gLink" readonly tabindex="-1" aria-hidden="true" class="sr">
+        <div class="gd-actions">
+          <button class="btn" id="gCopy" type="button">نسخ الرابط</button>
+          <button class="btn ghost" id="gClose2" type="button">إغلاق</button>
+        </div>
+        <p class="gd-ok" id="gCopied" hidden>تم نسخ الرابط بنجاح</p>
       </div>
     </div>
 
-    <div class="gstep" id="gs3">
-      <p>هديتك جاهزة. شاركها بالرابط أو بالصورة.</p>
-      <p class="sw-label">رابط الهدية</p>
-      <div class="linkbox">
-        <input type="text" id="gLink" readonly>
-        <button class="btn ghost" id="gCopy" type="button">نسخ</button>
-      </div>
-      <div class="share-row" id="gShare"></div>
-      <div class="modal-actions">
-        <button class="btn" id="gDl" type="button">تنزيل الصورة بجودة عالية</button>
-        <button class="btn ghost" id="gShareImg" type="button" hidden>مشاركة الصورة</button>
-        <button class="btn ghost" id="gCopyImg" type="button">نسخ الصورة</button>
-        <button class="btn ghost" id="gClose3" type="button">إغلاق</button>
-      </div>
-      <p class="note" id="gNote"></p>
+  </div>
+</div>
+
+<div class="reveal" id="giftErr" hidden>
+  <div class="reveal-inner">
+    <div class="rv-mark err" aria-hidden="true">!</div>
+    <h2 class="rv-title" id="geTitle">تعذّر فتح الهدية</h2>
+    <p class="rv-from" id="geMsg"></p>
+    <div class="gd-actions">
+      <button class="btn" id="geRetry" type="button" hidden>أعد المحاولة</button>
+      <button class="btn ghost" id="geHome" type="button">صمّم باقتك الخاصة</button>
     </div>
   </div>
 </div>
@@ -491,14 +531,14 @@ body.gift-mode .hint-rotate{opacity:.85}
     <p class="rv-to" id="rvTo"></p>
     <h2 class="rv-title">وصلتك باقة ورد</h2>
     <p class="rv-from" id="rvFrom"></p>
-    <button class="btn rv-open" id="rvOpen" type="button">افتح الهدية</button>
+    <button class="btn rv-open" id="rvOpen" type="button">افتح هديتك</button>
     <p class="rv-hint">باقة مصمّمة خصّيصًا لك — يمكنك تدويرها ٣٦٠°</p>
   </div>
 </div>
 
 <input type="color" id="colorInput" class="sr" aria-label="اختيار لون مخصّص" value="#e59ab0">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="three-bundle.js" onerror="window.__threeFailed=true"></script>
-<script src="app.js"></script>
+<script src="/three-bundle.js" onerror="window.__threeFailed=true"></script>
+<script src="/app.js"></script>
 </body>
 </html>
