@@ -21,13 +21,15 @@
       ],
       calyx: { n: 5, tilt: 136, r: 0.12, y: -0.13, s: 0.5 },
       colors: [
-        { name: "أحمر قانٍ", hex: "#b4132c" },
-        { name: "وردي فاتح", hex: "#f0a6ba" },
-        { name: "أبيض عاجي", hex: "#fbf2e9" },
-        { name: "خوخي", hex: "#f3a177" },
-        { name: "أصفر ذهبي", hex: "#efc44f" },
-        { name: "عنّابي غامق", hex: "#6e1f38" },
-        { name: "شمبانيا", hex: "#eed9bf" }
+        { name: "أحمر قانٍ", hex: "#a3182f" },
+        { name: "وردي فاتح", hex: "#eda6b6" },
+        { name: "أبيض عاجي", hex: "#f7efe4" },
+        { name: "خوخي", hex: "#eea583" },
+        { name: "أصفر ذهبي", hex: "#e9c268" },
+        { name: "عنّابي غامق", hex: "#5d1b2f" },
+        { name: "شمبانيا", hex: "#ecd9c2" },
+        { name: "موف عتيق", hex: "#c28ea0" },
+        { name: "نود ترابي", hex: "#e3bda9" }
       ]
     },
     tulip: {
@@ -40,12 +42,12 @@
       ],
       center: "tulip",
       colors: [
-        { name: "أحمر", hex: "#cf2438" },
-        { name: "أصفر", hex: "#f2c233" },
-        { name: "وردي", hex: "#ec8aa9" },
-        { name: "أبيض", hex: "#fcf5ef" },
-        { name: "بنفسجي", hex: "#79479a" },
-        { name: "مرجاني", hex: "#f1744f" }
+        { name: "أحمر", hex: "#c22939" },
+        { name: "أصفر", hex: "#eec254" },
+        { name: "وردي", hex: "#e78ca6" },
+        { name: "أبيض", hex: "#f9f3ec" },
+        { name: "بنفسجي", hex: "#7a4e96" },
+        { name: "مرجاني", hex: "#ec7e5e" }
       ]
     },
     peony: {
@@ -64,11 +66,11 @@
       calyx: { n: 5, tilt: 130, r: 0.13, y: -0.14, s: 0.55 },
       center: "peony",
       colors: [
-        { name: "وردي عتيق", hex: "#e596aa" },
-        { name: "فوشيا", hex: "#cf4477" },
-        { name: "أبيض ثلجي", hex: "#fcf6f2" },
-        { name: "مرجاني فاتح", hex: "#ef8c73" },
-        { name: "كريمي", hex: "#f4decb" }
+        { name: "وردي عتيق", hex: "#e299ab" },
+        { name: "فوشيا", hex: "#c44b76" },
+        { name: "أبيض ثلجي", hex: "#f9f4ef" },
+        { name: "مرجاني فاتح", hex: "#ea9079" },
+        { name: "كريمي", hex: "#f1dcc8" }
       ]
     },
     orchid: {
@@ -82,9 +84,9 @@
       ],
       center: "orchid",
       colors: [
-        { name: "بنفسجي", hex: "#8a58b2" },
+        { name: "بنفسجي", hex: "#8a60ab" },
         { name: "أبيض", hex: "#fbf5f3" },
-        { name: "فوشيا", hex: "#c2448a" },
+        { name: "فوشيا", hex: "#ba4f85" },
         { name: "أخضر فاتح", hex: "#b9ce9d" },
         { name: "أصفر ليموني", hex: "#ebc657" }
       ]
@@ -99,11 +101,11 @@
       ],
       center: "lily",
       colors: [
-        { name: "أبيض نقي", hex: "#fdf8f3" },
-        { name: "وردي", hex: "#eb9ab0" },
-        { name: "برتقالي", hex: "#ef8a46" },
-        { name: "أصفر", hex: "#f0cb57" },
-        { name: "فوشيا", hex: "#c9578f" }
+        { name: "أبيض نقي", hex: "#faf5ee" },
+        { name: "وردي", hex: "#e79dad" },
+        { name: "برتقالي", hex: "#e88f5c" },
+        { name: "أصفر", hex: "#eccb6d" },
+        { name: "فوشيا", hex: "#c05f8a" }
       ]
     },
     hydrangea: {
@@ -113,10 +115,10 @@
       layers: [],
       center: "hydrangea",
       colors: [
-        { name: "أزرق باهت", hex: "#9fb6d8" },
-        { name: "وردي باودري", hex: "#eeb3c4" },
+        { name: "أزرق باهت", hex: "#a3b8d2" },
+        { name: "وردي باودري", hex: "#ebb5c1" },
         { name: "أبيض مخضرّ", hex: "#eef0e2" },
-        { name: "بنفسجي فاتح", hex: "#b79fd0" },
+        { name: "بنفسجي فاتح", hex: "#b5a1c9" },
         { name: "أخضر عتيق", hex: "#c3cfa4" }
       ]
     },
@@ -130,10 +132,10 @@
       ],
       center: "sunflower",
       colors: [
-        { name: "أصفر شمسي", hex: "#f0bb2a" },
-        { name: "ذهبي داكن", hex: "#dd9a1c" },
-        { name: "أصفر فاتح", hex: "#f6d978" },
-        { name: "برونزي", hex: "#c87f3a" }
+        { name: "أصفر شمسي", hex: "#e8b848" },
+        { name: "ذهبي داكن", hex: "#d49a3a" },
+        { name: "أصفر فاتح", hex: "#f1d789" },
+        { name: "برونزي", hex: "#bf8450" }
       ]
     }
   };
@@ -151,7 +153,10 @@
     { name: "أبيض لؤلؤي", hex: "#fbf6f1" },
     { name: "رمادي فاتح", hex: "#d8d2ca" },
     { name: "أسود مطفي", hex: "#3b3436" },
-    { name: "شفاف", hex: "#f7f2ef", clear: true }
+    { name: "شفاف", hex: "#f7f2ef", clear: true },
+    { name: "زيتي مطفي", hex: "#8e9a86" },
+    { name: "كحلي داكن", hex: "#424f66" },
+    { name: "موف دخاني", hex: "#b9a3ad" }
   ];
   var RIBBON_COLORS = [
     { name: "ساتان وردي", hex: "#e4a0b1" },
@@ -159,7 +164,10 @@
     { name: "أبيض حريري", hex: "#f8f1e9" },
     { name: "بيج", hex: "#cbae91" },
     { name: "أحمر", hex: "#a71f3a" },
-    { name: "بنفسجي", hex: "#8f6ca6" }
+    { name: "بنفسجي", hex: "#8f6ca6" },
+    { name: "شمبانيا", hex: "#e3cfae" },
+    { name: "زيتي", hex: "#8d9a85" },
+    { name: "عنّابي", hex: "#6b2335" }
   ];
   var SHAPES = [
     { id: "dome", label: "دائرية" },
@@ -566,19 +574,24 @@
       var u2 = i / segU;
       var w = wid * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(u2, pw))), pe);
       w *= 1 + ripple * 0.8 * Math.sin(u2 * Math.PI * 2.6);
-      var shade = 0.52 + 0.46 * Math.pow(u2, 0.5);
+      /* تدوير طرف البتلة بدل القطع الحادّ */
+      var tipT = Math.max(0, (u2 - 0.84) / 0.16);
+      if (tipT > 0) w *= Math.sqrt(Math.max(0, 1 - tipT * tipT * 0.92));
+      var shade = 0.52 + 0.48 * Math.pow(u2, 0.5);
       var tw = twist * u2;                       /* التفاف حول محور البتلة */
       var ct = Math.cos(tw), st = Math.sin(tw);
       for (j = 0; j <= segV; j++) {
         var v = -1 + 2 * j / segV;
+        var av = Math.abs(v);
         var nOff = cup * w * v * v
           + ruffle * w * Math.sin(v * Math.PI * 2) * u2 * u2
-          + ripple * 0.45 * w * Math.sin(v * Math.PI * 2 + u2 * 3) * u2;
+          + ripple * 0.45 * w * Math.sin(v * Math.PI * 2 + u2 * 3) * u2
+          + 0.1 * w * Math.pow(av, 5) * (0.6 + u2);      /* لفّة خفيفة عند الحافّة */
         var xw = v * w;
         var x2 = xw * ct - nOff * st;             /* دوران المقطع العرضي */
         var n2 = xw * st + nOff * ct;
         pos.push(x2, sy[i] + n2 * tz[i], sz[i] - n2 * ty[i]);
-        var sh = Math.min(1.0, shade * (1 - 0.09 * Math.pow(Math.abs(v), 3)));
+        var sh = Math.min(1.0, shade * (1 - 0.1 * Math.pow(av, 2.2)));
         col.push(sh, sh, sh);
         uv.push(j / segV, u2);
       }
@@ -598,10 +611,11 @@
     return g;
   }
 
-  function tint(geo, mul) {
+  function tint(geo, mul, warm) {
     var c = geo.getAttribute("color");
     if (!c) return geo;
-    for (var i = 0; i < c.count; i++) c.setXYZ(i, c.getX(i) * mul, c.getY(i) * mul, c.getZ(i) * mul);
+    var mr = mul * (1 + (warm || 0)), mg = mul, mb = mul * (1 - (warm || 0));
+    for (var i = 0; i < c.count; i++) c.setXYZ(i, c.getX(i) * mr, c.getY(i) * mg, c.getZ(i) * mb);
     return geo;
   }
 
@@ -702,6 +716,30 @@
   }
 
   /* ============ الزهور ============ */
+  /* نصف قطر البتلات الفعلي لكل نوع — يُحسب من الهندسة نفسها لا من مركز الزهرة */
+  var BLOOM = {};
+  function bloomRadius(type) {
+    if (BLOOM[type] !== undefined) return BLOOM[type];
+    var r = 0.45;
+    try {
+      var parts = buildFlower(type, rng(20261206));
+      var mx = 0;
+      for (var i = 0; i < parts.length; i++) {
+        var k = parts[i].key;
+        if (k !== "petal" && k !== "lip" && k !== "leaf") continue;
+        var pa = parts[i].geo.getAttribute("position");
+        for (var j = 0; j < pa.count; j++) {
+          var x = pa.getX(j), y = pa.getY(j), z = pa.getZ(j);
+          var d = Math.sqrt(x * x + y * y + z * z);
+          if (d > mx) mx = d;
+        }
+      }
+      if (mx > 0.05) r = mx;
+    } catch (e) { /* احتياطي: نصف قطر تقريبي */ }
+    BLOOM[type] = r;
+    return r;
+  }
+
   function buildFlower(type, rand) {
     var d = FLOWERS[type], parts = [], i, j;
     if (MODELS[type]) {                       /* نموذج GLB مُحمّل لهذا النوع */
@@ -882,6 +920,13 @@
   }
 
   var NECK_FRAC = 0.24;
+  /* أقصى اتساع وارتفاع لحافّة كل نوع تغليف — تُستعمل لمنع اختراق الورود للورق */
+  var WRAP_FIT = {
+    cone:   { rMul: 1.08, rise: 0.17 },
+    ruffle: { rMul: 1.20, rise: 0.48 },
+    round:  { rMul: 1.34, rise: 0.10 },
+    square: { rMul: 1.52, rise: 0.40 }
+  };
   function flare(t) { return Math.max(0, (t - NECK_FRAC) / (1 - NECK_FRAC)); }
   function prof(t, Rtop, neckR, expo) {
     return neckR + (Rtop - neckR) * Math.pow(flare(t), expo || 0.8);
@@ -889,7 +934,8 @@
   /* طيّة حادّة تتكرّر n مرة حول المحيط */
   function fold(a, n, phase) {
     var x = Math.abs(Math.cos(n * (a + phase) * 0.5));
-    return x * x * 0.85 + 0.15 * Math.cos(n * (a + phase));
+    return x * x * 0.85 + 0.15 * Math.cos(n * (a + phase))
+      + 0.07 * Math.cos(2.3 * n * (a + phase) + 1.1);   /* كسرات أدقّ كورق المحلات */
   }
   function sheet(o) {
     var nT = Math.max(10, Math.round(18 * LOD));
@@ -921,9 +967,9 @@
       list.push(g);
     }
     if (shape === "cone") {
-      add({ Rtop: R * 1.08, topY: topY + 0.1, n: 9, amp: 0.14, phase: 0, wave: 0.1 }, 1.0);
-      add({ Rtop: R * 0.96, topY: topY - 0.04, n: 11, amp: 0.13, phase: 0.42, wave: 0.08 }, 0.93);
-      add({ Rtop: R * 0.78, topY: topY - 0.26, n: 6, amp: 0.08, phase: 0.9, wave: 0.05, curlOut: 0.04 }, 0.86);
+      add({ Rtop: R * 1.08, topY: topY + 0.1, n: 9, amp: 0.16, phase: 0, wave: 0.12, curlOut: 0.14, curlUp: 0.08 }, 1.0);
+      add({ Rtop: R * 0.96, topY: topY - 0.04, n: 11, amp: 0.15, phase: 0.42, wave: 0.1, curlOut: 0.1, curlUp: 0.05 }, 0.92);
+      add({ Rtop: R * 0.8, topY: topY - 0.24, n: 7, amp: 0.1, phase: 0.9, wave: 0.07, curlOut: 0.05 }, 0.85);
     } else if (shape === "ruffle") {
       add({ Rtop: R * 1.2, topY: topY + 0.3, n: 11, amp: 0.2, phase: 0, wave: 0.2, curlOut: 0.16, curlUp: 0.1 }, 1.0);
       add({ Rtop: R * 1.02, topY: topY + 0.06, n: 9, amp: 0.19, phase: 0.33, wave: 0.17, curlOut: 0.13 }, 0.92);
@@ -940,8 +986,12 @@
         var g = revolved(function (t, a) {
           var v = ((a + rot) % (Math.PI / 2)) / (Math.PI / 2) * 2 - 1;   /* -1..1 داخل كل ربع */
           var edge = 1 / Math.cos(v * Math.PI / 4);
-          var rr = prof(t, Rs * edge, neckR, 0.88);
-          var yy = neckY + (topY + 0.02 + (s ? 0.42 : 0.58) * Math.abs(v) - neckY) * t;
+          var f2 = flare(t);
+          /* كسرات طولية داخل كل ربع حتى لا يبدو اللوح مسطّحًا */
+          var crease = 1 + 0.05 * Math.cos(6 * Math.PI * v) * Math.pow(f2, 0.9);
+          var rr = prof(t, Rs * edge, neckR, 0.88) * crease;
+          var yy = neckY + (topY + 0.02 + (s ? 0.26 : 0.36) * Math.abs(v) - neckY) * t
+            + 0.03 * Math.sin(5 * Math.PI * v) * f2 * f2;
           return [rr * Math.cos(a), yy, rr * Math.sin(a)];
         }, Math.max(64, Math.round(120 * LOD)), Math.max(10, Math.round(16 * LOD)), 4);
         var c2 = new Float32Array(g.getAttribute("position").count * 3);
@@ -949,7 +999,8 @@
         g.setAttribute("color", new THREE.BufferAttribute(c2, 3));
         list.push(g);
       }
-      add({ Rtop: R * 0.72, topY: topY - 0.3, n: 6, amp: 0.06, phase: 0.5, wave: 0.04, curlOut: 0.03 }, 0.84);
+      add({ Rtop: R * 0.88, topY: topY - 0.1, n: 8, amp: 0.1, phase: 0.2, wave: 0.07, curlOut: 0.05 }, 0.88);
+      add({ Rtop: R * 0.72, topY: topY - 0.32, n: 6, amp: 0.07, phase: 0.5, wave: 0.05, curlOut: 0.03 }, 0.8);
     }
     return list;
   }
@@ -1174,40 +1225,52 @@
     return t;
   }
 
+  /* إغناء لون البتلة: تشبّع أعلى وعمق أكبر، والأبيض يميل إلى العاجي الطبيعي */
+  function enrich(hex) {
+    var c = new THREE.Color(hex), hsl = {};
+    c.getHSL(hsl);
+    var h = hsl.h, s = hsl.s, l = hsl.l;
+    if (s < 0.14) { h = 0.095; s = Math.max(s, 0.11); l = Math.min(l, 0.93) - 0.02; }
+    else { s = Math.min(1, s * 1.06 + 0.015); l = l > 0.82 ? l - 0.03 : l * 0.975; }
+    c.setHSL(h, s, Math.max(0.04, l));
+    return c;
+  }
+
   function makeMat(key, hex) {
     var o = { vertexColors: true, side: THREE.DoubleSide };
     var m;
     if (key.indexOf("petal") === 0) {
       m = new THREE.MeshPhysicalMaterial(Object.assign(o, {
-        color: new THREE.Color(hex), map: TEX.petal, normalMap: TEX.petalNormal,
-        roughness: 0.64, metalness: 0, envMapIntensity: 0.1
+        color: enrich(hex), map: TEX.petal, normalMap: TEX.petalNormal,
+        roughness: 0.72, metalness: 0, envMapIntensity: 0.14
       }));
-      m.normalScale = new THREE.Vector2(0.55, 0.55);
-      if ("sheen" in m) { m.sheen = 0.18; m.sheenRoughness = 0.5; m.sheenColor = new THREE.Color(lighten(hex, 0.35)); }
-      if ("clearcoat" in m) { m.clearcoat = 0.05; m.clearcoatRoughness = 0.5; }
-      if ("specularIntensity" in m) m.specularIntensity = 0.32;
-      m.emissive = new THREE.Color(hex); m.emissiveIntensity = 0.03;
+      m.normalScale = new THREE.Vector2(0.62, 0.62);
+      if ("sheen" in m) { m.sheen = 0.34; m.sheenRoughness = 0.46; m.sheenColor = new THREE.Color(lighten(hex, 0.3)); }
+      if ("clearcoat" in m) { m.clearcoat = 0.0; m.clearcoatRoughness = 0.6; }
+      if ("specularIntensity" in m) m.specularIntensity = 0.16;
+      /* توهّج داخلي خفيف يحاكي نفاذ الضوء في البتلة بدل البريق السطحي */
+      m.emissive = enrich(hex); m.emissiveIntensity = 0.028;
     } else if (key === "leaf" || key === "euc") {
       m = new THREE.MeshPhysicalMaterial(Object.assign(o, {
         color: new THREE.Color(hex), map: TEX.leaf, normalMap: TEX.leafNormal,
-        roughness: 0.68, envMapIntensity: 0.3
+        roughness: 0.74, envMapIntensity: 0.26
       }));
-      m.normalScale = new THREE.Vector2(0.5, 0.5);
-      if ("sheen" in m) { m.sheen = 0.5; m.sheenRoughness = 0.6; m.sheenColor = new THREE.Color("#dfe9cf"); }
+      m.normalScale = new THREE.Vector2(0.55, 0.55);
+      if ("sheen" in m) { m.sheen = 0.42; m.sheenRoughness = 0.65; m.sheenColor = new THREE.Color("#e3ebd6"); }
     } else if (key === "wrap") {
       m = new THREE.MeshPhysicalMaterial(Object.assign(o, {
         color: new THREE.Color(hex), map: TEX.paper, normalMap: TEX.paperNormal,
-        roughness: 0.86, envMapIntensity: 0.12
+        roughness: 0.9, envMapIntensity: 0.16
       }));
       m.normalScale = new THREE.Vector2(0.35, 0.35);
-      if ("sheen" in m) { m.sheen = 0.2; m.sheenRoughness = 0.85; }
+      if ("sheen" in m) { m.sheen = 0.3; m.sheenRoughness = 0.8; m.sheenColor = new THREE.Color(lighten(hex, 0.3)); }
     } else if (key === "ribbon") {
       m = new THREE.MeshPhysicalMaterial(Object.assign(o, {
         color: new THREE.Color(hex), map: TEX.satin,
-        roughness: 0.34, metalness: 0.05, envMapIntensity: 0.3
+        roughness: 0.3, metalness: 0.04, envMapIntensity: 0.38
       }));
-      if ("sheen" in m) { m.sheen = 0.55; m.sheenRoughness = 0.35; m.sheenColor = new THREE.Color(lighten(hex, 0.45)); }
-      if ("clearcoat" in m) { m.clearcoat = 0.22; m.clearcoatRoughness = 0.3; }
+      if ("sheen" in m) { m.sheen = 0.75; m.sheenRoughness = 0.3; m.sheenColor = new THREE.Color(lighten(hex, 0.5)); }
+      if ("clearcoat" in m) { m.clearcoat = 0.12; m.clearcoatRoughness = 0.38; }
     } else if (key.indexOf("glb_") === 0 && glbMats[key]) {
       m = glbMats[key];                       /* خامة النموذج كما جاءت في الملف */
       if (m.side !== undefined) m.side = THREE.DoubleSide;
@@ -1236,7 +1299,7 @@
     if ("outputColorSpace" in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
     else if ("outputEncoding" in renderer && THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.95;
+    renderer.toneMappingExposure = 0.94;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -1250,8 +1313,8 @@
       scene.environment = pm.fromEquirectangular(studioEnv()).texture;
     } catch (e) { /* بلا بيئة انعكاس: المشهد يبقى سليمًا */ }
 
-    scene.add(new THREE.HemisphereLight(0xfffaf6, 0xd9cfc8, 0.22));
-    var key = new THREE.DirectionalLight(0xfff6ee, 1.4);
+    scene.add(new THREE.HemisphereLight(0xfff7f0, 0xd9ccc4, 0.2));
+    var key = new THREE.DirectionalLight(0xfff2e4, 1.42);
     key.position.set(3.2, 6.0, 4.6);
     key.castShadow = !lightMode;
     key.shadow.mapSize.set(lightMode ? 1024 : 2048, lightMode ? 1024 : 2048);
@@ -1261,10 +1324,10 @@
     key.shadow.bias = -0.0014; key.shadow.radius = 3;
     keyLight = key;
     scene.add(key);
-    var fill = new THREE.DirectionalLight(0xffeef0, 0.26);
+    var fill = new THREE.DirectionalLight(0xe8eeff, 0.24);
     fill.position.set(-4.6, 1.8, 3.4);
     scene.add(fill);
-    var rim = new THREE.DirectionalLight(0xfff8f0, 0.32);
+    var rim = new THREE.DirectionalLight(0xfff2e0, 0.4);
     rim.position.set(-1.2, 3.0, -4.8);
     scene.add(rim);
 
@@ -1407,15 +1470,19 @@
       var th = k * 2.39996;
       var shape = state.shape, P, axis, phi, dir;
       if (shape === "heart") {
-        var r = Math.sqrt(t) * (0.96 + rand() * 0.08);
+        /* قلب واضح: أغلب الورود على محيط القلب ليبرز الشكل، والباقي يملأ الداخل */
+        var onEdge = t > 0.46;
+        var r = onEdge ? (0.9 + rand() * 0.12)
+                       : (0.3 + Math.pow(t / 0.42, 0.7) * 0.42);
         var a = th;
         var hx = 16 * Math.pow(Math.sin(a), 3);
         var hy = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a);
-        var sc2 = Rd / 12.5;
-        var px = hx * sc2 * r, py = hy * sc2 * r + Rd * 0.2;
-        var pz = (1 - r * r) * Rd * 0.5;
+        var sc2 = Rd / 18.5;                       /* قلب مجمّع يجلس فوق الورق مباشرة */
+        var px = hx * sc2 * r;
+        var py = hy * sc2 * r + Rd * 0.92;
+        var pz = (1 - r * r) * Rd * 0.3 + (rand() - 0.5) * Rd * 0.5;   /* سماكة تمنع الشكل المسطّح من الجانب */
         P = new THREE.Vector3(px, yc + py, pz);
-        axis = new THREE.Vector3(px * 0.55, py * 0.5 + Rd * 0.1, pz + Rd * 0.62).normalize();
+        axis = new THREE.Vector3(px * 0.42, Math.max(0.25, py * 0.34), pz + Rd * 0.78).normalize();
       } else if (shape === "tall") {
         phi = Math.acos(Math.max(-1, Math.min(1, 1 - (1 - Math.cos(92 * Math.PI / 180)) * t)));
         phi = Math.max(0, phi + (rand() - 0.5) * 0.1);
@@ -1427,8 +1494,8 @@
         var arm = t > 0.78;
         if (arm) {
           var s = (t - 0.78) / 0.22;
-          var ad = new THREE.Vector3(-0.72 - s * 0.1, -0.1 - s * 0.95, 0.68 - s * 0.1).normalize();
-          P = center.clone().add(ad.multiplyScalar(Rd * (0.95 + s * 1.05)));
+          var ad = new THREE.Vector3(-0.78 - s * 0.14, 0.12 - s * 0.52, 0.62 - s * 0.08).normalize();
+          P = center.clone().add(ad.multiplyScalar(Rd * (0.95 + s * 0.72)));
           P.x += (rand() - 0.5) * Rd * 0.22;
           P.z += (rand() - 0.5) * Rd * 0.22;
           axis = ad.clone().add(up.clone().multiplyScalar(0.35 - s * 0.3)).normalize();
@@ -1458,44 +1525,109 @@
       geo.applyMatrix4(M);
       return geo;
     }
-    function stemTo(P, axis, sc, radius) {
+    function stemTo(P, axis, sc, radius, innerR) {
       var p0 = P.clone().add(axis.clone().multiplyScalar(-0.42 * sc));
       var p1 = p0.clone().lerp(N, 0.4); p1.x *= 0.72; p1.z *= 0.72;
       var p2 = p0.clone().lerp(N, 0.76); p2.x *= 0.24; p2.z *= 0.24;
+      if (innerR) {                      /* اسحب الساق إلى داخل مخروط الورق */
+        [p1, p2].forEach(function (pt) {
+          var rr = Math.hypot(pt.x, pt.z), cap = innerR(pt.y);
+          if (rr > cap && rr > 1e-4) { var s2 = cap / rr; pt.x *= s2; pt.z *= s2; }
+        });
+      }
       return new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0, p1, p2, N]),
         Math.max(8, Math.round(14 * LOD)), radius * sc, 5, false);
     }
 
+    /* ===== المرحلة ١: مواقع الورود (قبل بناء أي هندسة) ===== */
+    var slots = [];
     for (k = 0; k < n; k++) {
-      var it = items[k], g = it.g, def = FLOWERS[g.type];
-      var rand = rng(g.id * 7919 + k * 104729 + 13);
-      var lay = layout(k, rand);
-      var P = lay.P, axis = lay.axis;
-      var sc = def.mul * (0.9 + rand() * 0.18);
-
-      /* تعديلات المستخدم على وردة بعينها */
-      var tw = state.tweaks[k];
-      if (tw) {
-        if (tw.az) {
-          var ca = Math.cos(tw.az), sa = Math.sin(tw.az);
-          var nx = P.x * ca - P.z * sa, nz = P.x * sa + P.z * ca;
-          P.set(nx, P.y, nz);
-          var ax2 = axis.x * ca - axis.z * sa, az2 = axis.x * sa + axis.z * ca;
-          axis.set(ax2, axis.y, az2).normalize();
+      var it0 = items[k], g0 = it0.g, def0 = FLOWERS[g0.type];
+      var rnd = rng(g0.id * 7919 + k * 104729 + 13);
+      var lay0 = layout(k, rnd);
+      var P0 = lay0.P, ax0 = lay0.axis;
+      var sc0 = def0.mul * (0.9 + rnd() * 0.18) * (state.shape === "heart" ? 0.95 : 1);
+      var tw0 = state.tweaks[k];
+      if (tw0) {
+        if (tw0.az) {
+          var ca0 = Math.cos(tw0.az), sa0 = Math.sin(tw0.az);
+          P0.set(P0.x * ca0 - P0.z * sa0, P0.y, P0.x * sa0 + P0.z * ca0);
+          ax0.set(ax0.x * ca0 - ax0.z * sa0, ax0.y, ax0.x * sa0 + ax0.z * ca0).normalize();
         }
-        if (tw.r) {
-          var hlen = Math.hypot(P.x, P.z) || 1;
-          P.x += (P.x / hlen) * tw.r;
-          P.z += (P.z / hlen) * tw.r;
+        if (tw0.r) {
+          var hl0 = Math.hypot(P0.x, P0.z) || 1;
+          P0.x += (P0.x / hl0) * tw0.r;
+          P0.z += (P0.z / hl0) * tw0.r;
         }
-        if (tw.h) P.y += tw.h;
-        if (tw.s) sc *= tw.s;
+        if (tw0.h) P0.y += tw0.h;
+        if (tw0.s) sc0 *= tw0.s;
       }
-      maxH = Math.max(maxH, Math.hypot(P.x, P.z));
+      maxH = Math.max(maxH, Math.hypot(P0.x, P0.z));
+      slots.push({ k: k, it: it0, g: g0, def: def0, rand: rnd, P: P0, axis: ax0, sc: sc0 });
+    }
+
+    /* ===== إطار التغليف: يُحسب قبل بناء الورود حتى تُضبط عليه ===== */
+    /* ياقة الورق أوسع قليلًا من كتلة الورود لتظهر محيطة بها لا مخترقة لها */
+    var Rw = (state.shape === "dome" ? Rd : Math.max(Rd * 0.62, maxH * 0.80)) * 1.10;
+    Rw = Math.min(Rw, Rd * 1.32);
+    var rimY = yc + (state.shape === "tall" ? Rd * 0.1 : Rd * Math.cos(PHI));
+    var FIT = WRAP_FIT[state.wrap] || WRAP_FIT.cone;
+
+    var scAvg = 0;
+    for (i = 0; i < slots.length; i++) scAvg += slots[i].sc;
+    scAvg = slots.length ? scAvg / slots.length : 1;
+    /* حافّة عالية ثابتة: كل زهرة تحتها تُرفع فوقها، فلا اختراق ولا ورق منهار */
+    var topY = Math.max(rimY + 0.1, neckY + 1.25);
+    /* الباقات الصغيرة تأخذ تغليفًا أقصر حتى لا يبتلع الورق الورود */
+    topY = Math.min(topY, neckY + 0.95 + 0.5 * Rd);
+    Rw = Math.min(Rw, (topY - neckY) / 1.02);            /* مخروط حقيقي لا صحن مسطّح */
+    var paperTop = topY + FIT.rise;
+
+    /* ارتفاع سطح الورق عند نصف قطر معيّن */
+    function paperYAt(r) {
+      var Rt = Rw * Math.min(FIT.rMul, 1.05);
+      if (r >= Rt) return paperTop;
+      if (r <= neckR) return neckY;
+      var f = Math.pow((r - neckR) / (Rt - neckR), 1 / 0.8);
+      return neckY + (paperTop - neckY) * (NECK_FRAC + (1 - NECK_FRAC) * f);
+    }
+    /* نصف قطر التجويف الداخلي عند ارتفاع معيّن — لإبقاء السيقان داخل الورق */
+    function innerRAt(y) {
+      var t = (y - neckY) / Math.max(0.001, topY - neckY);
+      t = Math.max(0, Math.min(1, t));
+      return prof(t, Rw * 0.74, neckR, 0.8);
+    }
+
+    /* رفع أي زهرة تقع تحت سطح الورق (يشمل تعديلات المستخدم والأشكال غير المتماثلة) */
+    function liftAbovePaper(P, sc, extra, bloom) {
+      var R = (bloom === undefined ? 0.5 : bloom) * sc;      /* نصف قطر كتلة البتلات */
+      var r = Math.hypot(P.x, P.z);
+      /* يُقاس سطح الورق عند أبعد نقطة تصلها البتلات، ثم يُضاف خلوص بمقدار جزء من الكتلة */
+      var need = paperYAt(r + 0.5 * R) + (extra === undefined ? 0.04 : extra) + 0.26 * R;
+      if (P.y < need) P.y = need;
+      return P;
+    }
+    /* لا تسبح زهرة بعيدًا خارج فم الورق: تُسحب أفقيًا ثم تُرفع فوق السطح */
+    var rMax = Rw * (state.shape === "heart" ? 1.3 : 1.16);
+    for (i = 0; i < slots.length; i++) {
+      var Pi = slots[i].P, ri = Math.hypot(Pi.x, Pi.z);
+      if (ri > rMax && ri > 1e-4) {
+        var k2 = (rMax + (ri - rMax) * 0.22) / ri;
+        Pi.x *= k2; Pi.z *= k2;
+      }
+      liftAbovePaper(Pi, slots[i].sc, undefined, bloomRadius(slots[i].g.type));
+    }
+
+
+    /* ===== المرحلة ٢: بناء هندسة كل زهرة ===== */
+    for (k = 0; k < n; k++) {
+      var sl = slots[k], g = sl.g, def = sl.def, rand = sl.rand;
+      var P = sl.P, axis = sl.axis, sc = sl.sc;
       pickList.push({ k: k, P: P.clone(), axis: axis.clone(), sc: sc, type: g.type, label: def.label, cname: g.cname });
 
-      var ao = 0.78 + 0.22 * Math.min(1, Math.max(0, (P.y - yc) / Math.max(0.3, Rd) * 0.55 + 0.6));
-      var jitter = 0.95 + rand() * 0.1;
+      var ao = 0.75 + 0.25 * Math.min(1, Math.max(0, (P.y - yc) / Math.max(0.3, Rd) * 0.55 + 0.6));
+      var jitter = 0.96 + rand() * 0.09;
+      var warm = (rand() - 0.5) * 0.055;   /* تنوّع طبيعي بين زهرة وأخرى */
 
       var parts = buildFlower(g.type, rand);
       for (var pi = 0; pi < parts.length; pi++) {
@@ -1503,7 +1635,7 @@
         var geo = place(part.geo, P, axis, sc, rand() * Math.PI * 2);
         var key = part.key;
         if (key === "petal" || key === "lip") {
-          tint(geo, ao * jitter);
+          tint(geo, ao * jitter, warm);
           var mk = "petal_" + g.id + "_" + g.hex.replace("#", "") + (key === "lip" ? "_lip" : "");
           need(mk, key === "lip" ? lighten(g.hex, 0.45) : g.hex);
           push(mk, geo);
@@ -1511,14 +1643,9 @@
           need("leaf", LEAF_HEX); tint(geo, ao); push("leaf", geo);
         } else if (key === "yellow") {
           need("yellow", "#e8bf57"); push("yellow", geo);
-        } else if (key.indexOf("glb_") === 0 && glbMats[key]) {
-      m = glbMats[key];                       /* خامة النموذج كما جاءت في الملف */
-      if (m.side !== undefined) m.side = THREE.DoubleSide;
-    } else if (key === "card") {
-      m = new THREE.MeshStandardMaterial(Object.assign(o, {
-        color: new THREE.Color("#ffffff"), map: TEX.card, roughness: 0.78, envMapIntensity: 0.3
-      }));
-    } else if (key === "disc") {
+        } else if (key.indexOf("glb_") === 0) {
+          need(key, "#ffffff"); push(key, geo);
+        } else if (key === "disc") {
           need("disc", "#ffffff"); push("disc", geo);
         } else if (key === "stem") {
           need("stem", STEM_HEX); push("stem", geo);
@@ -1527,7 +1654,7 @@
         }
       }
       need("stem", STEM_HEX);
-      push("stem", stemTo(P, axis, sc, 0.021));
+      push("stem", stemTo(P, axis, sc, 0.021, innerRAt));
     }
 
     /* ---- حشوات: جيبسوفيلا، أوكالبتوس، أوراق ---- */
@@ -1541,7 +1668,7 @@
       for (k = 0; k < gn; k++) {
         var gr = rng(9100 + k * 3313);
         var gd = dirAt(18 + gr() * 68, k, 0);
-        var gp = center.clone().add(gd.clone().multiplyScalar(Rd * (1.0 + gr() * 0.22)));
+        var gp = liftAbovePaper(center.clone().add(gd.clone().multiplyScalar(Rd * (1.0 + gr() * 0.22))), 0.5, 0.02, 0.8);
         var cl = gypCluster(gr);
         for (i = 0; i < cl.length; i++) {
           var cg = place(cl[i].geo, gp, gd.clone().add(up.clone().multiplyScalar(0.25)).normalize(), 0.85 + gr() * 0.3, gr() * 6.28);
@@ -1555,7 +1682,7 @@
       for (k = 0; k < en; k++) {
         var er = rng(4400 + k * 6151);
         var ed = dirAt(74 + er() * 22, k + 3, 0);
-        var ep = center.clone().add(ed.clone().multiplyScalar(Rd * (0.82 + er() * 0.1)));
+        var ep = liftAbovePaper(center.clone().add(ed.clone().multiplyScalar(Rd * (0.82 + er() * 0.1))), 0.45, 0.0, 1.3);
         var br = eucBranch(er);
         for (i = 0; i < br.length; i++) {
           var bg = place(br[i].geo, ep, ed.clone().add(up.clone().multiplyScalar(0.18)).normalize(), 0.85 + er() * 0.35, er() * 6.28);
@@ -1569,7 +1696,7 @@
       for (k = 0; k < ln; k++) {
         var lr = rng(5000 + k * 7717);
         var ld = dirAt(78 + lr() * 20, k + 7, 0);
-        var lp = center.clone().add(ld.clone().multiplyScalar(Rd * (0.76 + lr() * 0.12)));
+        var lp = liftAbovePaper(center.clone().add(ld.clone().multiplyScalar(Rd * (0.76 + lr() * 0.12))), 0.4, -0.02, 1.0);
         var lg = petalGeometry({ len: 0.8, wid: 0.21, pw: 0.52, pe: 0.72, curl: 1.0, cup: 0.5, ruffle: 0.05, segU: 11, segV: 7 });
         tint(lg, 0.88 + lr() * 0.2);
         place(lg, lp, ld.clone().add(new THREE.Vector3(0, -0.2, 0)).normalize(), 0.8 + lr() * 0.3, lr() * 6.28);
@@ -1579,10 +1706,8 @@
     }
 
     /* ---- التغليف ---- */
-    var Rw = state.shape === "dome" ? Rd : Math.max(Rd * 0.62, maxH * 0.86);
-    var rimY = yc + (state.shape === "tall" ? Rd * 0.1 : Rd * Math.cos(PHI));
     var wc = WRAP_COLORS[state.wrapColor];
-    var wgs = wrapGeometry(state.wrap, Rw, rimY + 0.12, neckY, neckR);
+    var wgs = wrapGeometry(state.wrap, Rw, topY, neckY, neckR);
     need("wrap", wc.hex);
     for (k = 0; k < wgs.length; k++) push("wrap", wgs[k]);
 
@@ -1606,15 +1731,16 @@
       var hex = matDefs[key];
       if (!materials[key]) materials[key] = makeMat(key, hex);
       var m = materials[key];
-      if (key.indexOf("glb_") !== 0) m.color.set(hex);
-      if (key.indexOf("petal") === 0 && m.emissive) m.emissive.set(hex);
+      if (key.indexOf("glb_") !== 0) m.color.set(key.indexOf("petal") === 0 ? enrich(hex) : new THREE.Color(hex));
+      if (key.indexOf("petal") === 0 && m.emissive) m.emissive.set(enrich(hex));
       if (key === "wrap") {
         m.transparent = !!wc.clear;
         m.opacity = wc.clear ? 0.55 : 1;
         m.depthWrite = !wc.clear;
       }
-      if (key === "ribbon" && m.sheenColor) m.sheenColor.set(lighten(hex, 0.45));
-      if (key.indexOf("petal") === 0 && m.sheenColor) m.sheenColor.set(lighten(hex, 0.35));
+      if (key === "ribbon" && m.sheenColor) m.sheenColor.set(lighten(hex, 0.5));
+      if (key.indexOf("petal") === 0 && m.sheenColor) m.sheenColor.set(lighten(hex, 0.3));
+      if (key === "wrap" && m.sheenColor) m.sheenColor.set(lighten(hex, 0.3));
       var mesh = new THREE.Mesh(mergeGeos(buckets[key]), m);
       mesh.castShadow = key !== "wrap";
       mesh.receiveShadow = true;
