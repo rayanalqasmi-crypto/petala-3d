@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>باقة من تصميمك</title>
-<meta name="description" content="صمّم باقة ورد ثلاثية الأبعاد وأرسلها هدية برسالة إهداء ورابط خاص — بلا تسجيل دخول.">
+<title>باقة من تصميمك · A Bouquet of Your Own</title>
+<meta name="description" content="صمّم باقة ورد ثلاثية الأبعاد وأرسلها هدية برسالة إهداء ورابط خاص — بلا تسجيل دخول. · Design a 3D flower bouquet and send it as a gift with a message and a private link — no sign-in needed.">
 <meta name="theme-color" content="#fbf4ee">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,21 +12,45 @@
 <meta name="apple-mobile-web-app-title" content="باقة من تصميمك">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:site_name" content="باقة من تصميمك">
-<meta property="og:title" content="وصلتك باقة ورد 💐">
-<meta property="og:description" content="افتح الرابط لترى الباقة بثلاثة أبعاد وتدوّرها ٣٦٠ درجة.">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="باقة من تصميمك · A Bouquet of Your Own">
+<meta property="og:title" content="وصلتك باقة ورد 💐 · A bouquet just arrived for you">
+<meta property="og:description" content="افتح الرابط لترى الباقة بثلاثة أبعاد وتدوّرها ٣٦٠ درجة. · Open the link to see the bouquet in 3D and spin it a full 360°.">
 <meta property="og:image" content="/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="باقة ورد ثلاثية الأبعاد · A 3D flower bouquet">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="وصلتك باقة ورد 💐">
-<meta name="twitter:description" content="افتح الرابط لترى الباقة بثلاثة أبعاد وتدوّرها ٣٦٠ درجة.">
+<meta name="twitter:title" content="وصلتك باقة ورد 💐 · A bouquet just arrived for you">
+<meta name="twitter:description" content="افتح الرابط لترى الباقة بثلاثة أبعاد وتدوّرها ٣٦٠ درجة. · Open the link to see the bouquet in 3D and spin it a full 360°.">
 <meta name="twitter:image" content="/og.png">
+<meta name="twitter:image:alt" content="باقة ورد ثلاثية الأبعاد · A 3D flower bouquet">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/three-bundle.js" as="script">
 <link rel="preload" href="/app.js" as="script">
+<script>
+/* اللغة قبل أول رسم: المحفوظة ثم لغة المتصفح ثم العربية */
+(function () {
+  var L = "ar";
+  try {
+    var s = localStorage.getItem("petala.lang");
+    if (s === "ar" || s === "en") L = s;
+    else {
+      var n = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < n.length; i++) {
+        var c = String(n[i] || "").toLowerCase().split("-")[0];
+        if (c === "ar" || c === "en") { L = c; break; }
+      }
+    }
+  } catch (e) { /* وضع خاص: تبقى العربية */ }
+  var d = document.documentElement;
+  d.setAttribute("lang", L);
+  d.setAttribute("dir", L === "en" ? "ltr" : "rtl");
+})();
+</script>
+<script src="/i18n.js"></script>
 <script>
 /* بدء جلب الهدية فورًا بالتوازي مع تحميل المحرّك — يختصر زمن فتح الرابط */
 (function () {
@@ -178,7 +202,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .fld input:focus{border-color:var(--accent);outline:none}
 #selSec{background:linear-gradient(180deg,#fff7f8,#fdfaf7);border-radius:14px;padding:12px 14px 14px;margin-top:14px;border:1.5px solid var(--accent-soft)}
 #selSec .sec-title .num{background:var(--accent);color:#fff}
-.pickhint{position:absolute;top:60px;inset-inline-start:16px;font-size:12px;color:#9a857b;background:rgba(255,255,255,.7);
+.pickhint{margin:0;max-width:100%;font-size:12px;color:#9a857b;background:rgba(255,255,255,.7);
   padding:4px 10px;border-radius:14px;pointer-events:none}
 
 /* شرائح التزيين */
@@ -210,7 +234,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   overflow:hidden}
 @media (max-width:900px){.stage{height:58vh;min-height:360px}}
 #view{display:block;width:100%;height:100%;touch-action:none}
-.stage-top{position:absolute;top:14px;inset-inline:14px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;flex-wrap:wrap}
+.stage-top{position:absolute;top:14px;inset-inline:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;pointer-events:none}
+.stage-top .badges{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;max-width:100%}
 .badge{background:rgba(255,255,255,.82);backdrop-filter:blur(6px);border:1px solid rgba(236,223,212,.9);
   border-radius:20px;padding:5px 13px;font-size:12.5px;box-shadow:var(--shadow);pointer-events:auto}
 .badge b{font-weight:700;font-variant-numeric:tabular-nums}
@@ -307,7 +332,7 @@ body.gift-mode .hint-rotate{opacity:.85}
 
 /* ===== نافذة «هديتك جاهزة» ===== */
 .gift-modal .modal-card{max-width:440px;text-align:center}
-.gift-modal #gs1{text-align:right}
+.gift-modal #gs1{text-align:start}
 .gift-done{padding:6px 2px 2px}
 .gd-icon{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
   color:#fff;background:linear-gradient(135deg,#f0b6c3,#c4717f);box-shadow:0 12px 28px rgba(170,100,115,.3)}
@@ -327,117 +352,141 @@ body.gift-mode .hint-rotate{opacity:.85}
 .loading .spin{border-color:rgba(160,120,115,.3);border-top-color:#c4717f;width:18px;height:18px;margin:0 0 10px}
 .load-box{display:grid;place-items:center;gap:2px;text-align:center}
 
+/* مبدّل اللغة: شريحتان صغيرتان أعلى الصفحة، بنفس لوحة الهوية */
+.lang-switch{position:fixed;top:12px;inset-inline-end:14px;z-index:60;display:inline-flex;
+  background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:999px;
+  padding:3px;gap:2px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+.lang-switch button{appearance:none;border:0;background:transparent;cursor:pointer;
+  font:600 12px/1 var(--body);letter-spacing:.06em;color:var(--muted);
+  padding:7px 11px;border-radius:999px;transition:background .18s,color .18s}
+.lang-switch button:hover{color:var(--ink)}
+.lang-switch button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.lang-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){.lang-switch{top:8px;inset-inline-end:8px}
+  .lang-switch button{padding:6px 9px;font-size:11px}
+  /* إبقاء مسافة لزر اللغة حتى لا تمرّ الشارات تحته */
+  .stage-top{top:10px;inset-inline:10px;gap:6px;padding-inline-end:84px}
+  .stage-top .badge{font-size:11.5px;padding:4px 10px}
+  .pickhint{font-size:11px;padding:3px 9px}}
+html[dir="ltr"] .gm-to,html[dir="ltr"] .gm-from,html[dir="ltr"] .rv-to,html[dir="ltr"] .rv-from{letter-spacing:0}
+
 </style>
 </head>
 <body>
+<div class="lang-switch" id="langSwitch" role="group" data-i18n-aria-label="lang.switch" aria-label="تغيير اللغة">
+  <button type="button" data-lang="ar" aria-pressed="true">AR</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
 <div class="app">
 
   <!-- لوحة التحكّم -->
   <aside class="panel">
     <div class="panel-head">
-      <div class="mark"><span>ور</span></div>
+      <div class="mark"><span data-i18n="app.mark">ور</span></div>
       <div>
-        <h1>باقة من تصميمك</h1>
-        <p>اختَر الورود والتغليف، وشاهد الباقة تتكوّن أمامك</p>
+        <h1 data-i18n="app.title">باقة من تصميمك</h1>
+        <p data-i18n="app.tagline">اختَر الورود والتغليف، وشاهد الباقة تتكوّن أمامك</p>
       </div>
     </div>
 
     <div class="panel-body">
 
       <section class="sec">
-        <div class="sec-title"><span class="num">١</span><h2>اختَر نوع الورد</h2></div>
+        <div class="sec-title"><span class="num" data-i18n="num.1">١</span><h2 data-i18n="sec.type">اختَر نوع الورد</h2></div>
         <div class="types" id="types"></div>
-        <p class="sw-label" id="colorLabel">لون الورد</p>
+        <p class="sw-label" id="colorLabel" data-i18n="label.flowerColor">لون الورد</p>
         <div class="swatches" id="typeColors"></div>
         <div class="row">
-          <div class="stepper" role="group" aria-label="عدد الورود المضافة">
-            <button type="button" id="cntMinus" aria-label="إنقاص العدد">−</button>
+          <div class="stepper" role="group" data-i18n-aria-label="aria.addCount" aria-label="عدد الورود المضافة">
+            <button type="button" id="cntMinus" data-i18n-aria-label="aria.decrease" aria-label="إنقاص العدد">−</button>
             <output id="cntOut" aria-live="polite">7</output>
-            <button type="button" id="cntPlus" aria-label="زيادة العدد">+</button>
+            <button type="button" id="cntPlus" data-i18n-aria-label="aria.increase" aria-label="زيادة العدد">+</button>
           </div>
-          <button class="btn" id="addBtn" type="button">أضِف إلى الباقة</button>
+          <button class="btn" id="addBtn" type="button" data-i18n="btn.add">أضِف إلى الباقة</button>
         </div>
       </section>
 
       <section class="sec">
-        <div class="sec-title"><span class="num">٢</span><h2>مكوّنات باقتك</h2>
+        <div class="sec-title"><span class="num" data-i18n="num.2">٢</span><h2 data-i18n="sec.list">مكوّنات باقتك</h2>
           <span class="count-chip" id="totalChip">٠ وردة</span></div>
         <div class="bouquet-list" id="list"></div>
       </section>
 
       <section class="sec" id="selSec" hidden>
-        <div class="sec-title"><span class="num">✦</span><h2 id="selTitle">الوردة المحدّدة</h2>
-          <button class="link-btn" id="selClose" type="button">إلغاء التحديد</button></div>
+        <div class="sec-title"><span class="num">✦</span><h2 id="selTitle" data-i18n="sec.selected">الوردة المحدّدة</h2>
+          <button class="link-btn" id="selClose" type="button" data-i18n="btn.deselect">إلغاء التحديد</button></div>
         <div class="sliders" id="selSliders"></div>
-        <button class="btn ghost block" id="selReset" type="button">إعادة ضبط هذه الوردة</button>
+        <button class="btn ghost block" id="selReset" type="button" data-i18n="btn.resetFlower">إعادة ضبط هذه الوردة</button>
       </section>
 
       <section class="sec">
-        <div class="sec-title"><span class="num">٣</span><h2>شكل الباقة</h2></div>
+        <div class="sec-title"><span class="num" data-i18n="num.3">٣</span><h2 data-i18n="sec.shape">شكل الباقة</h2></div>
         <div class="shapes" id="bouquetShapes"></div>
       </section>
 
       <section class="sec">
-        <div class="sec-title"><span class="num">٤</span><h2>التزيين الأخضر</h2></div>
+        <div class="sec-title"><span class="num" data-i18n="num.4">٤</span><h2 data-i18n="sec.decor">التزيين الأخضر</h2></div>
         <div class="chips" id="decor"></div>
       </section>
 
       <section class="sec">
-        <div class="sec-title"><span class="num">٥</span><h2>التغليف</h2></div>
+        <div class="sec-title"><span class="num" data-i18n="num.5">٥</span><h2 data-i18n="sec.wrap">التغليف</h2></div>
         <div class="shapes" id="shapes"></div>
-        <p class="sw-label">لون التغليف</p>
+        <p class="sw-label" data-i18n="label.wrapColor">لون التغليف</p>
         <div class="swatches" id="wrapColors"></div>
       </section>
 
       <section class="sec">
-        <div class="sec-title"><span class="num">٦</span><h2>شريط التزيين</h2></div>
+        <div class="sec-title"><span class="num" data-i18n="num.6">٦</span><h2 data-i18n="sec.ribbon">شريط التزيين</h2></div>
         <div class="swatches" id="ribbonColors"></div>
       </section>
 
       <section class="sec">
-        <div class="sec-title"><span class="num">٧</span><h2>بطاقة الإهداء</h2>
+        <div class="sec-title"><span class="num" data-i18n="num.7">٧</span><h2 data-i18n="sec.card">بطاقة الإهداء</h2>
           <button class="link-btn" id="cardToggle" type="button" aria-pressed="true">مفعّلة</button></div>
-        <label class="fld"><span>نصّ البطاقة</span>
-          <input type="text" id="cardText" maxlength="60" placeholder="كل عام وأنتِ بخير"></label>
-        <label class="fld"><span>التوقيع (اختياري)</span>
-          <input type="text" id="cardSign" maxlength="28" placeholder="من: ..."></label>
-        <p class="sw-label">لون البطاقة</p>
+        <label class="fld"><span data-i18n="label.cardText">نصّ البطاقة</span>
+          <input type="text" id="cardText" maxlength="60" data-i18n-ph="ph.cardText" placeholder="كل عام وأنتِ بخير"></label>
+        <label class="fld"><span data-i18n="label.cardSign">التوقيع (اختياري)</span>
+          <input type="text" id="cardSign" maxlength="28" data-i18n-ph="ph.cardSign" placeholder="من: ..."></label>
+        <p class="sw-label" data-i18n="label.cardColor">لون البطاقة</p>
         <div class="swatches" id="cardColors"></div>
       </section>
 
       <div class="actions">
         <button class="btn block" id="saveBtn" type="button">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          حفظ التصميم كصورة
+          <span data-i18n="btn.save">حفظ التصميم كصورة</span>
         </button>
         <button class="btn gift block" id="giftBtn" type="button">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-          إرسال الباقة كهدية
+          <span data-i18n="btn.gift">إرسال الباقة كهدية</span>
         </button>
-        <button class="btn ghost block" id="resetBtn" type="button">إعادة التصميم من البداية</button>
+        <button class="btn ghost block" id="resetBtn" type="button" data-i18n="btn.reset">إعادة التصميم من البداية</button>
       </div>
     </div>
   </aside>
 
   <!-- المسرح ثلاثي الأبعاد -->
   <main class="stage" id="stage">
-    <canvas id="view" aria-label="عرض ثلاثي الأبعاد للباقة"></canvas>
+    <canvas id="view" data-i18n-aria-label="aria.view" aria-label="عرض ثلاثي الأبعاد للباقة"></canvas>
     <div class="stage-top">
-      <div class="badge" id="stageBadge">باقتك: <b id="badgeCount">٠</b> وردة</div>
-      <div class="badge" id="stageMix">—</div>
+      <div class="badges">
+        <div class="badge" id="stageBadge"><span data-i18n="stage.badge">باقتك:</span> <b id="badgeCount">٠</b> <span data-i18n="stage.flowerWord">وردة</span></div>
+        <div class="badge" id="stageMix">—</div>
+      </div>
+      <p class="pickhint" data-i18n="stage.pickHint">انقر على أي وردة لتحريكها أو تغيير حجمها</p>
     </div>
-    <div class="tools" role="group" aria-label="أدوات العرض">
-      <button type="button" id="rotR" aria-label="تدوير يمينًا">⟲</button>
-      <button type="button" id="rotL" aria-label="تدوير يسارًا">⟳</button>
+    <div class="tools" role="group" data-i18n-aria-label="aria.tools" aria-label="أدوات العرض">
+      <button type="button" id="rotR" data-i18n-aria-label="aria.rotRight" aria-label="تدوير يمينًا">⟲</button>
+      <button type="button" id="rotL" data-i18n-aria-label="aria.rotLeft" aria-label="تدوير يسارًا">⟳</button>
       <span class="sep"></span>
-      <button type="button" id="zIn" aria-label="تكبير">+</button>
-      <button type="button" id="zOut" aria-label="تصغير">−</button>
+      <button type="button" id="zIn" data-i18n-aria-label="aria.zoomIn" aria-label="تكبير">+</button>
+      <button type="button" id="zOut" data-i18n-aria-label="aria.zoomOut" aria-label="تصغير">−</button>
       <span class="sep"></span>
-      <button type="button" id="autoBtn" aria-pressed="false" aria-label="تدوير تلقائي">↻</button>
-      <button type="button" id="resetView" aria-label="إعادة ضبط العرض">⌂</button>
+      <button type="button" id="autoBtn" aria-pressed="false" data-i18n-aria-label="aria.autoRotate" aria-label="تدوير تلقائي">↻</button>
+      <button type="button" id="resetView" data-i18n-aria-label="aria.resetView" aria-label="إعادة ضبط العرض">⌂</button>
     </div>
-    <p class="pickhint">انقر على أي وردة لتحريكها أو تغيير حجمها</p>
-    <p class="hint-rotate">اسحب للتدوير ٣٦٠° · عجلة الفأرة أو إصبعان للتكبير</p>
+    <p class="hint-rotate" data-i18n="stage.rotateHint">اسحب للتدوير ٣٦٠° · عجلة الفأرة أو إصبعان للتكبير</p>
     <div class="gift-msg" id="giftMsg" hidden>
       <div class="gm-card" id="gmCard">
         <div class="gm-orn"></div>
@@ -446,23 +495,23 @@ body.gift-mode .hint-rotate{opacity:.85}
         <p class="gm-from" id="gmFrom"></p>
       </div>
       <div class="gm-actions">
-        <button class="btn ghost" id="gmSave" type="button">حفظ الباقة كصورة</button>
-        <button class="btn ghost" id="gmMine" type="button">صمّم باقتك الخاصة</button>
+        <button class="btn ghost" id="gmSave" type="button" data-i18n="btn.saveGiftImage">حفظ الباقة كصورة</button>
+        <button class="btn ghost" id="gmMine" type="button" data-i18n="btn.designOwn">صمّم باقتك الخاصة</button>
       </div>
     </div>
-    <div class="loading" id="loading"><span class="load-box"><span class="spin"></span><span id="loadingText">يُحمّل مشهد الباقة…</span></span></div>
+    <div class="loading" id="loading"><span class="load-box"><span class="spin"></span><span id="loadingText" data-i18n="stage.loading">يُحمّل مشهد الباقة…</span></span></div>
   </main>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-card">
-    <h3 id="modalTitle">صورة باقتك</h3>
-    <p id="modalNote">إن لم يبدأ التنزيل تلقائيًا، اضغط على الصورة مطوّلًا في الهاتف، أو بالزر الأيمن في الكمبيوتر، ثم اختر «حفظ الصورة».</p>
-    <img id="shotImg" alt="صورة الباقة التي صمّمتها">
+    <h3 id="modalTitle" data-i18n="modal.saveTitle">صورة باقتك</h3>
+    <p id="modalNote" data-i18n="modal.saveNote">إن لم يبدأ التنزيل تلقائيًا، اضغط على الصورة مطوّلًا في الهاتف، أو بالزر الأيمن في الكمبيوتر، ثم اختر «حفظ الصورة».</p>
+    <img id="shotImg" data-i18n-alt="aria.shotImg" alt="صورة الباقة التي صمّمتها">
     <div class="modal-actions">
-      <button class="btn" id="dlBtn" type="button">تنزيل الصورة</button>
-      <button class="btn ghost" id="copyBtn" type="button">نسخ الصورة</button>
-      <button class="btn ghost" id="closeModal" type="button">إغلاق</button>
+      <button class="btn" id="dlBtn" type="button" data-i18n="btn.download">تنزيل الصورة</button>
+      <button class="btn ghost" id="copyBtn" type="button" data-i18n="btn.copyImage">نسخ الصورة</button>
+      <button class="btn ghost" id="closeModal" type="button" data-i18n="btn.close">إغلاق</button>
     </div>
   </div>
 </div>
@@ -471,23 +520,23 @@ body.gift-mode .hint-rotate{opacity:.85}
   <div class="modal-card">
 
     <div class="gstep on" id="gs1">
-      <h3 id="giftTitle">إرسال الباقة كهدية</h3>
-      <p>كل الحقول اختيارية — أرسل الباقة برسالة أو بدونها.</p>
-      <label class="fld"><span>رسالة الإهداء (اختيارية)</span>
-        <textarea id="gMsg" maxlength="200" placeholder="اكتب كلمة من القلب… أو اتركها فارغة"></textarea></label>
+      <h3 id="giftTitle" data-i18n="modal.giftTitle">إرسال الباقة كهدية</h3>
+      <p data-i18n="modal.giftNote">كل الحقول اختيارية — أرسل الباقة برسالة أو بدونها.</p>
+      <label class="fld"><span data-i18n="modal.giftMsg">رسالة الإهداء (اختيارية)</span>
+        <textarea id="gMsg" maxlength="200" data-i18n-ph="ph.giftMsg" placeholder="اكتب كلمة من القلب… أو اتركها فارغة"></textarea></label>
       <div class="grid2">
-        <label class="fld"><span>إلى (اختياري)</span>
-          <input type="text" id="gTo" maxlength="28" placeholder="اسم المستلم"></label>
-        <label class="fld"><span>من (اختياري)</span>
-          <input type="text" id="gFrom" maxlength="28" placeholder="اسمك"></label>
+        <label class="fld"><span data-i18n="modal.giftTo">إلى (اختياري)</span>
+          <input type="text" id="gTo" maxlength="28" data-i18n-ph="ph.giftTo" placeholder="اسم المستلم"></label>
+        <label class="fld"><span data-i18n="modal.giftFrom">من (اختياري)</span>
+          <input type="text" id="gFrom" maxlength="28" data-i18n-ph="ph.giftFrom" placeholder="اسمك"></label>
       </div>
-      <p class="sw-label">تصميم البطاقة</p>
+      <p class="sw-label" data-i18n="label.cardDesign">تصميم البطاقة</p>
       <div class="designs" id="gDesigns"></div>
-      <p class="sw-label">لون البطاقة</p>
+      <p class="sw-label" data-i18n="label.cardColor">لون البطاقة</p>
       <div class="swatches" id="gColors"></div>
       <div class="modal-actions">
-        <button class="btn" id="gSend" type="button">إنشاء رابط الهدية</button>
-        <button class="btn ghost" id="gClose1" type="button">إلغاء</button>
+        <button class="btn" id="gSend" type="button" data-i18n="btn.createLink">إنشاء رابط الهدية</button>
+        <button class="btn ghost" id="gClose1" type="button" data-i18n="btn.cancel">إلغاء</button>
       </div>
       <p class="gerr" id="gErr" hidden></p>
     </div>
@@ -497,15 +546,15 @@ body.gift-mode .hint-rotate{opacity:.85}
         <div class="gd-icon" aria-hidden="true">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
         </div>
-        <h3 class="gd-title">هديتك جاهزة للإرسال 💐</h3>
-        <p class="gd-sub">باقة من تصميمك، لشخص مميز في حياتك</p>
+        <h3 class="gd-title" data-i18n="modal.doneTitle">هديتك جاهزة للإرسال 💐</h3>
+        <p class="gd-sub" data-i18n="modal.doneSub">باقة من تصميمك، لشخص مميز في حياتك</p>
         <div class="gd-link"><span id="gLinkText"></span></div>
         <input type="text" id="gLink" readonly tabindex="-1" aria-hidden="true" class="sr">
         <div class="gd-actions">
-          <button class="btn" id="gCopy" type="button">نسخ الرابط</button>
-          <button class="btn ghost" id="gClose2" type="button">إغلاق</button>
+          <button class="btn" id="gCopy" type="button" data-i18n="btn.copyLink">نسخ الرابط</button>
+          <button class="btn ghost" id="gClose2" type="button" data-i18n="btn.close">إغلاق</button>
         </div>
-        <p class="gd-ok" id="gCopied" hidden>تم نسخ الرابط بنجاح</p>
+        <p class="gd-ok" id="gCopied" hidden data-i18n="modal.copied">تم نسخ الرابط بنجاح</p>
       </div>
     </div>
 
@@ -515,11 +564,11 @@ body.gift-mode .hint-rotate{opacity:.85}
 <div class="reveal" id="giftErr" hidden>
   <div class="reveal-inner">
     <div class="rv-mark err" aria-hidden="true">!</div>
-    <h2 class="rv-title" id="geTitle">تعذّر فتح الهدية</h2>
+    <h2 class="rv-title" id="geTitle" data-i18n="err.openTitle">تعذّر فتح الهدية</h2>
     <p class="rv-from" id="geMsg"></p>
     <div class="gd-actions">
-      <button class="btn" id="geRetry" type="button" hidden>أعد المحاولة</button>
-      <button class="btn ghost" id="geHome" type="button">صمّم باقتك الخاصة</button>
+      <button class="btn" id="geRetry" type="button" hidden data-i18n="btn.retry">أعد المحاولة</button>
+      <button class="btn ghost" id="geHome" type="button" data-i18n="btn.designOwn">صمّم باقتك الخاصة</button>
     </div>
   </div>
 </div>
@@ -529,14 +578,14 @@ body.gift-mode .hint-rotate{opacity:.85}
   <div class="reveal-inner">
     <div class="rv-mark">❤</div>
     <p class="rv-to" id="rvTo"></p>
-    <h2 class="rv-title">وصلتك باقة ورد</h2>
+    <h2 class="rv-title" data-i18n="reveal.title">وصلتك باقة ورد</h2>
     <p class="rv-from" id="rvFrom"></p>
-    <button class="btn rv-open" id="rvOpen" type="button">افتح هديتك</button>
-    <p class="rv-hint">باقة مصمّمة خصّيصًا لك — يمكنك تدويرها ٣٦٠°</p>
+    <button class="btn rv-open" id="rvOpen" type="button" data-i18n="btn.openGift">افتح هديتك</button>
+    <p class="rv-hint" data-i18n="reveal.hint">باقة مصمّمة خصّيصًا لك — يمكنك تدويرها ٣٦٠°</p>
   </div>
 </div>
 
-<input type="color" id="colorInput" class="sr" aria-label="اختيار لون مخصّص" value="#e59ab0">
+<input type="color" id="colorInput" class="sr" data-i18n-aria-label="label.pickCustomColor" aria-label="اختيار لون مخصّص" value="#e59ab0">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/three-bundle.js" onerror="window.__threeFailed=true"></script>
 <script src="/app.js"></script>

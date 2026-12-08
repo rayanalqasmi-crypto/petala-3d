@@ -192,6 +192,19 @@
 
   /* ============ الحالة ============ */
 
+  /* نصّ البطاقة المبدئي يتبع اللغة، أمّا ما يكتبه المستخدم فلا يُمسّ */
+  function defaultCardText(l) {
+    var d = window.I18N && window.I18N.dict[l || (window.I18N ? window.I18N.get() : "ar")];
+    return (d && d["ph.cardText"]) || "كل عام وأنتِ بخير";
+  }
+  function isDefaultCardText(s) {
+    if (!window.I18N) return false;
+    for (var i = 0; i < window.I18N.supported.length; i++) {
+      if (s === defaultCardText(window.I18N.supported[i])) return true;
+    }
+    return false;
+  }
+
   function defaultState() {
     return {
       groups: [
@@ -207,17 +220,106 @@
       shape: "dome",
       decor: { gyp: true, euc: true, leaves: true },
       tweaks: {},
-      card: { on: true, text: "كل عام وأنتِ بخير", sign: "", color: 0, design: 0, to: "" },
+      card: { on: true, text: defaultCardText(), sign: "", color: 0, design: 0, to: "" },
       gift: { msg: "", to: "", from: "" }
     };
   }
   var state = defaultState();
   var picker = { type: "rose", hex: "#f0a6ba", cname: "وردي فاتح", count: 7 };
 
+  /* ============ الترجمة ============ */
+  /* النصوص كلها في i18n.js. هنا تُربط مفاتيحها ببيانات التصميم فقط. */
+  var I18 = window.I18N;
+  function tr(k, v) { return I18 ? I18.t(k, v) : k; }
+  function lang() { return I18 ? I18.get() : "ar"; }
+
+  var COLOR_KEYS = {
+    rose: ["c.crimson", "c.lightPink", "c.ivory", "c.peach", "c.gold", "c.burgundy", "c.champagne", "c.mauve", "c.nude"],
+    tulip: ["c.red", "c.yellow", "c.pink", "c.white", "c.purple", "c.coral"],
+    peony: ["c.antiquePink", "c.fuchsia", "c.snowWhite", "c.lightCoral", "c.cream"],
+    orchid: ["c.purple", "c.white", "c.fuchsia", "c.lightGreen", "c.lemon"],
+    lily: ["c.pureWhite", "c.pink", "c.orange", "c.yellow", "c.fuchsia"],
+    hydrangea: ["c.paleBlue", "c.powderPink", "c.greenWhite", "c.lightPurple", "c.antiqueGreen"],
+    sunflower: ["c.sunYellow", "c.darkGold", "c.lightYellow", "c.bronze"]
+  };
+  var WRAP_COLOR_KEYS = ["c.kraftBeige", "c.powderPink", "c.pearlWhite", "c.lightGrey", "c.matteBlack",
+    "c.clear", "c.matteOlive", "c.navy", "c.smokyMauve"];
+  var RIBBON_COLOR_KEYS = ["c.satinPink", "c.goldPlain", "c.silkWhite", "c.beige", "c.red",
+    "c.purple", "c.champagne", "c.olive", "c.wine"];
+  var CARD_COLOR_KEYS = ["c.cream", "c.pink", "c.beige", "c.white"];
+  /* ألوان نُسخ سابقة: تُترجم الهدايا القديمة بدل عرض اسمها المخزَّن كما هو */
+  var LEGACY_COLOR_KEYS = {
+      "#b4132c": "c.crimson",
+      "#f0a6ba": "c.lightPink",
+      "#fbf2e9": "c.ivory",
+      "#f3a177": "c.peach",
+      "#efc44f": "c.gold",
+      "#6e1f38": "c.burgundy",
+      "#eed9bf": "c.champagne",
+      "#cf2438": "c.red",
+      "#f2c233": "c.yellow",
+      "#ec8aa9": "c.pink",
+      "#fcf5ef": "c.white",
+      "#79479a": "c.purple",
+      "#f1744f": "c.coral",
+      "#e596aa": "c.antiquePink",
+      "#cf4477": "c.fuchsia",
+      "#fcf6f2": "c.snowWhite",
+      "#ef8c73": "c.lightCoral",
+      "#f4decb": "c.cream",
+      "#8a58b2": "c.purple",
+      "#fbf5f3": "c.white",
+      "#c2448a": "c.fuchsia",
+      "#b9ce9d": "c.lightGreen",
+      "#ebc657": "c.lemon",
+      "#fdf8f3": "c.pureWhite",
+      "#eb9ab0": "c.pink",
+      "#ef8a46": "c.orange",
+      "#f0cb57": "c.yellow",
+      "#c9578f": "c.fuchsia",
+      "#9fb6d8": "c.paleBlue",
+      "#eeb3c4": "c.powderPink",
+      "#eef0e2": "c.greenWhite",
+      "#b79fd0": "c.lightPurple",
+      "#c3cfa4": "c.antiqueGreen",
+      "#f0bb2a": "c.sunYellow",
+      "#dd9a1c": "c.darkGold",
+      "#f6d978": "c.lightYellow",
+      "#c87f3a": "c.bronze"
+  };
+
+  (function bindKeys() {
+    TYPE_ORDER.forEach(function (id) {
+      var d = FLOWERS[id];
+      d.key = "flower." + id;
+      d.noteKey = "flower." + id + ".note";
+      (COLOR_KEYS[id] || []).forEach(function (k, i) { if (d.colors[i]) d.colors[i].key = k; });
+    });
+    WRAP_COLORS.forEach(function (c, i) { c.key = WRAP_COLOR_KEYS[i]; });
+    RIBBON_COLORS.forEach(function (c, i) { c.key = RIBBON_COLOR_KEYS[i]; });
+    CARD_COLORS.forEach(function (c, i) { c.key = CARD_COLOR_KEYS[i]; });
+    WRAPS.forEach(function (w) { w.key = "wrap." + w.id; });
+    SHAPES.forEach(function (s) { s.key = "shape." + s.id; });
+    CARD_DESIGNS.forEach(function (d) { d.key = "design." + d.id; });
+  })();
+
+  /* الاسم المعروض لعنصر لون، والاسم المخزَّن يبقى عربيًا دائمًا حفاظًا على الهدايا */
+  function swName(c) { return c && c.key ? tr(c.key) : ((c && c.name) || ""); }
+  function fLabel(type) { return tr("flower." + type); }
+  function dispColor(type, hex, stored) {
+    var list = (FLOWERS[type] && FLOWERS[type].colors) || [], h = String(hex || "").toLowerCase(), i;
+    for (i = 0; i < list.length; i++) if (list[i].hex.toLowerCase() === h) return tr(list[i].key);
+    if (LEGACY_COLOR_KEYS[h]) return tr(LEGACY_COLOR_KEYS[h]);
+    return stored || tr("label.customColor");
+  }
+
   /* ============ أدوات عامة ============ */
 
   var AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; }); }
+  function ar(n) {
+    if (lang() !== "ar") return String(n);
+    return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
+  }
   function el(id) { return document.getElementById(id); }
   function rng(seed) {
     var s = seed >>> 0;
@@ -244,7 +346,7 @@
   function nameForHex(type, hex) {
     var list = colorsOf(type);
     for (var i = 0; i < list.length; i++) if (list[i].hex.toLowerCase() === hex.toLowerCase()) return list[i].name;
-    return "لون مخصّص";
+    return "لون مخصّص";   /* القيمة المخزَّنة تبقى عربية؛ العرض يُترجَم في dispColor */
   }
 
   /* ============ المحرّك ============ */
@@ -255,9 +357,12 @@
   function showEngineError() {
     var box = el("loading");
     box.style.display = "grid";
-    box.innerHTML = '<div><p style="margin:0 0 8px;font-weight:700;color:#43342f">تعذّر تشغيل العرض ثلاثي الأبعاد</p>' +
-      '<p style="margin:0 0 4px">لم يتمكّن المتصفّح من تحميل محرّك الرسم أو تشغيل WebGL.</p>' +
-      '<p style="margin:0">جرّب إعادة تحميل الصفحة، أو افتحها في متصفّح حديث (Chrome أو Safari أو Edge) مع تفعيل تسريع الرسوم. بقية الخيارات في اللوحة تعمل.</p></div>';
+    box.innerHTML = '<div><p style="margin:0 0 8px;font-weight:700;color:#43342f"></p>' +
+      '<p style="margin:0 0 4px"></p><p style="margin:0"></p></div>';
+    var ps = box.querySelectorAll("p");
+    ps[0].textContent = tr("err.webglTitle");
+    ps[1].textContent = tr("err.webglBody");
+    ps[2].textContent = tr("err.webglHint");
   }
 
   /* ============ خامات مرسومة داخل الصفحة ============ */
@@ -1128,7 +1233,7 @@
     if (head) {
       x.font = '400 30px "Tajawal",sans-serif';
       x.fillStyle = "#9a7f72";
-      x.fillText("إلى: " + head, W / 2, 148);
+      x.fillText(tr("reveal.cardTo", { name: head }), W / 2, 148);
     }
     var startY = H / 2 - (lines.length - 1) * size * 0.65 - (sign ? 18 : 0) + (head ? 24 : 0);
     for (i = 0; i < lines.length; i++) x.fillText(lines[i], W / 2, startY + i * size * 1.3);
@@ -1623,7 +1728,8 @@
     for (k = 0; k < n; k++) {
       var sl = slots[k], g = sl.g, def = sl.def, rand = sl.rand;
       var P = sl.P, axis = sl.axis, sc = sl.sc;
-      pickList.push({ k: k, P: P.clone(), axis: axis.clone(), sc: sc, type: g.type, label: def.label, cname: g.cname });
+      pickList.push({ k: k, P: P.clone(), axis: axis.clone(), sc: sc, type: g.type,
+        label: def.label, hex: g.hex, cname: g.cname });
 
       var ao = 0.75 + 0.25 * Math.min(1, Math.max(0, (P.y - yc) / Math.max(0.3, Rd) * 0.55 + 0.6));
       var jitter = 0.96 + rand() * 0.09;
@@ -1828,8 +1934,8 @@
       ? "linear-gradient(135deg,#ffffff 0 45%,#e7ded6 45% 100%)"
       : color.hex;
     b.setAttribute("aria-pressed", pressed ? "true" : "false");
-    b.title = color.name;
-    b.setAttribute("aria-label", (label || "اللون") + " " + color.name);
+    b.title = swName(color);
+    b.setAttribute("aria-label", (label || tr("label.color")) + " " + swName(color));
     b.addEventListener("click", onClick);
     return b;
   }
@@ -1840,8 +1946,8 @@
     b.style.background = isCustom
       ? current
       : "conic-gradient(#e24a5e,#f0b429,#78c48a,#4aa3e2,#9a6ad0,#e24a5e)";
-    b.title = "لون مخصّص";
-    b.setAttribute("aria-label", "اختيار لون مخصّص");
+    b.title = tr("label.customColor");
+    b.setAttribute("aria-label", tr("label.pickCustomColor"));
     b.setAttribute("aria-pressed", isCustom ? "true" : "false");
     b.addEventListener("click", function () {
       var inp = el("colorInput");
@@ -1878,7 +1984,10 @@
       b.type = "button";
       b.className = "type";
       b.setAttribute("aria-pressed", picker.type === t ? "true" : "false");
-      b.innerHTML = '<span class="glyph">' + GLYPHS[t] + "</span><span><b>" + d.label + "</b><small>" + d.note + "</small></span>";
+      b.innerHTML = '<span class="glyph">' + GLYPHS[t] + "</span><span><b></b><small></small></span>";
+      var tx = b.lastChild;
+      tx.firstChild.textContent = tr(d.key);
+      tx.lastChild.textContent = tr(d.noteKey);
       b.addEventListener("click", function () {
         picker.type = t;
         picker.hex = d.colors[0].hex;
@@ -1899,19 +2008,21 @@
       if (on) known = true;
       box.appendChild(swatchEl(c, on, function () {
         picker.hex = c.hex; picker.cname = c.name; renderTypeColors();
-      }, "لون"));
+      }, tr("label.color")));
     });
     box.appendChild(customSwatch(picker.hex, function (hex) {
       picker.hex = hex; picker.cname = "لون مخصّص"; renderTypeColors();
     }, !known));
-    el("colorLabel").textContent = "لون " + d.label + " — " + picker.cname;
+    el("colorLabel").textContent = tr("label.flowerColor") + " · " + tr(d.key) +
+      " — " + dispColor(picker.type, picker.hex, picker.cname);
   }
 
   function renderList() {
     var box = el("list");
     box.innerHTML = "";
     if (!state.groups.length) {
-      box.innerHTML = '<div class="empty">باقتك فارغة. اختَر نوع ورد ولونًا من الأعلى ثم اضغط «أضِف إلى الباقة».</div>';
+      box.innerHTML = '<div class="empty"></div>';
+      box.firstChild.textContent = tr("stage.empty");
     }
     state.groups.forEach(function (g) {
       var d = FLOWERS[g.type];
@@ -1924,35 +2035,36 @@
       dot.type = "button";
       dot.className = "dot";
       dot.style.background = g.hex;
-      dot.title = "تغيير اللون";
-      dot.setAttribute("aria-label", "تغيير لون " + d.label + " (" + g.cname + ")");
+      dot.title = tr("title.changeColor");
+      dot.setAttribute("aria-label", tr("aria.changeColorOf",
+        { type: tr(d.key), color: dispColor(g.type, g.hex, g.cname) }));
       dot.addEventListener("click", function () { item.classList.toggle("open"); });
 
       var name = document.createElement("div");
       name.className = "name";
       name.innerHTML = "<span></span><small></small>";
-      name.firstChild.textContent = d.label;
-      name.lastChild.textContent = g.cname;
+      name.firstChild.textContent = tr(d.key);
+      name.lastChild.textContent = dispColor(g.type, g.hex, g.cname);
 
       var st = document.createElement("div");
       st.className = "stepper";
       st.setAttribute("role", "group");
-      st.setAttribute("aria-label", "عدد " + d.label);
+      st.setAttribute("aria-label", tr("aria.countOf", { type: tr(d.key) }));
       var minus = document.createElement("button");
       minus.type = "button"; minus.textContent = "−";
-      minus.setAttribute("aria-label", "إنقاص عدد " + d.label);
+      minus.setAttribute("aria-label", tr("aria.decreaseOf", { type: tr(d.key) }));
       var out = document.createElement("output");
       out.textContent = ar(g.count);
       var plus = document.createElement("button");
       plus.type = "button"; plus.textContent = "+";
-      plus.setAttribute("aria-label", "زيادة عدد " + d.label);
+      plus.setAttribute("aria-label", tr("aria.increaseOf", { type: tr(d.key) }));
       minus.addEventListener("click", function () {
         g.count--;
         if (g.count <= 0) state.groups = state.groups.filter(function (x) { return x !== g; });
         apply();
       });
       plus.addEventListener("click", function () {
-        if (totalFlowers() >= MAX_FLOWERS) { toast("الحد الأقصى " + ar(MAX_FLOWERS) + " وردة في الباقة"); return; }
+        if (totalFlowers() >= MAX_FLOWERS) { toast(tr("toast.max", { n: ar(MAX_FLOWERS) })); return; }
         g.count++; apply();
       });
       st.appendChild(minus); st.appendChild(out); st.appendChild(plus);
@@ -1961,12 +2073,13 @@
       del.type = "button";
       del.className = "icon-btn";
       del.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
-      del.title = "حذف";
-      del.setAttribute("aria-label", "حذف " + d.label + " " + g.cname + " من الباقة");
+      del.title = tr("title.delete");
+      del.setAttribute("aria-label", tr("aria.deleteOf",
+        { type: tr(d.key), color: dispColor(g.type, g.hex, g.cname) }));
       del.addEventListener("click", function () {
         state.groups = state.groups.filter(function (x) { return x !== g; });
         apply();
-        toast("حُذف " + d.label + " من الباقة");
+        toast(tr("toast.deleted", { type: tr(d.key) }));
       });
 
       main.appendChild(dot); main.appendChild(name); main.appendChild(st); main.appendChild(del);
@@ -1988,7 +2101,7 @@
       d.colors.forEach(function (c) {
         var on = c.hex.toLowerCase() === g.hex.toLowerCase();
         if (on) known2 = true;
-        pal.appendChild(swatchEl(c, on, function () { setColor(c.hex, c.name); }, "لون"));
+        pal.appendChild(swatchEl(c, on, function () { setColor(c.hex, c.name); }, tr("label.color")));
       });
       pal.appendChild(customSwatch(g.hex, function (hex) { setColor(hex, "لون مخصّص"); }, !known2));
 
@@ -2002,17 +2115,15 @@
     var box = el("decor");
     box.innerHTML = "";
     [
-      { k: "gyp", label: "جيبسوفيلا", hint: "زهور بيضاء دقيقة" },
-      { k: "euc", label: "أوكالبتوس", hint: "أغصان فضّية" },
-      { k: "leaves", label: "أوراق خضراء", hint: "ورق عريض" }
+      { k: "gyp" }, { k: "euc" }, { k: "leaves" }
     ].forEach(function (d) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
       b.setAttribute("aria-pressed", state.decor[d.k] ? "true" : "false");
       b.innerHTML = '<b></b><small></small>';
-      b.firstChild.textContent = d.label;
-      b.lastChild.textContent = d.hint;
+      b.firstChild.textContent = tr("decor." + d.k);
+      b.lastChild.textContent = tr("decor." + d.k + ".hint");
       b.addEventListener("click", function () { state.decor[d.k] = !state.decor[d.k]; apply(); });
       box.appendChild(b);
     });
@@ -2031,24 +2142,26 @@
       b.type = "button";
       b.className = "shape";
       b.setAttribute("aria-pressed", state.shape === s.id ? "true" : "false");
-      b.innerHTML = BOUQUET_ICONS[s.id] + "<span>" + s.label + "</span>";
+      b.innerHTML = BOUQUET_ICONS[s.id] + "<span></span>";
+      b.lastChild.textContent = tr(s.key);
       b.addEventListener("click", function () { state.shape = s.id; apply(true); });
       box.appendChild(b);
     });
   }
 
   var SLIDERS = [
-    { k: "h", label: "الارتفاع", min: -0.8, max: 0.8, step: 0.02, def: 0, fmt: function (v) { return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2); } },
-    { k: "s", label: "الحجم", min: 0.55, max: 1.6, step: 0.01, def: 1, fmt: function (v) { return "×" + v.toFixed(2); } },
-    { k: "r", label: "البُعد", min: -0.6, max: 0.9, step: 0.02, def: 0, fmt: function (v) { return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2); } },
-    { k: "az", label: "الدوران", min: -3.14, max: 3.14, step: 0.04, def: 0, fmt: function (v) { return Math.round(v * 180 / Math.PI) + "°"; } }
+    { k: "h", min: -0.8, max: 0.8, step: 0.02, def: 0, fmt: function (v) { return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2); } },
+    { k: "s", min: 0.55, max: 1.6, step: 0.01, def: 1, fmt: function (v) { return "×" + v.toFixed(2); } },
+    { k: "r", min: -0.6, max: 0.9, step: 0.02, def: 0, fmt: function (v) { return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2); } },
+    { k: "az", min: -3.14, max: 3.14, step: 0.04, def: 0, fmt: function (v) { return Math.round(v * 180 / Math.PI) + "°"; } }
   ];
   function renderSelPanel() {
     var sec = el("selSec");
     if (selIndex < 0 || !pickList[selIndex]) { sec.hidden = true; return; }
     sec.hidden = false;
     var pk = pickList[selIndex];
-    el("selTitle").textContent = pk.label + " " + pk.cname + " — رقم " + ar(selIndex + 1);
+    el("selTitle").textContent = tr("stage.selectedTitle",
+      { type: fLabel(pk.type), color: dispColor(pk.type, pk.hex, pk.cname), n: ar(selIndex + 1) });
     var box = el("selSliders");
     box.innerHTML = "";
     var tw = state.tweaks[selIndex] || {};
@@ -2056,12 +2169,12 @@
       var row = document.createElement("label");
       row.className = "sld";
       var name = document.createElement("span");
-      name.textContent = sl.label;
+      name.textContent = tr("slider." + sl.k);
       var input = document.createElement("input");
       input.type = "range";
       input.min = sl.min; input.max = sl.max; input.step = sl.step;
       input.value = tw[sl.k] != null ? tw[sl.k] : sl.def;
-      input.setAttribute("aria-label", sl.label + " للوردة المحدّدة");
+      input.setAttribute("aria-label", tr("aria.sliderFor", { label: tr("slider." + sl.k) }));
       var out = document.createElement("output");
       out.textContent = sl.fmt(+input.value);
       input.addEventListener("input", function () {
@@ -2077,7 +2190,7 @@
   }
   function renderCardUI() {
     el("cardToggle").setAttribute("aria-pressed", state.card.on ? "true" : "false");
-    el("cardToggle").textContent = state.card.on ? "مفعّلة" : "مخفيّة";
+    el("cardToggle").textContent = state.card.on ? tr("btn.cardOn") : tr("btn.cardOff");
     if (el("cardText").value !== state.card.text) el("cardText").value = state.card.text;
     if (el("cardSign").value !== state.card.sign) el("cardSign").value = state.card.sign;
     var box = el("cardColors");
@@ -2085,7 +2198,7 @@
     CARD_COLORS.forEach(function (c, i) {
       box.appendChild(swatchEl(c, state.card.color === i, function () {
         state.card.color = i; refreshCard(); renderCardUI();
-      }, "لون البطاقة"));
+      }, tr("label.cardColor")));
     });
   }
 
@@ -2097,7 +2210,8 @@
       b.type = "button";
       b.className = "shape";
       b.setAttribute("aria-pressed", state.wrap === w.id ? "true" : "false");
-      b.innerHTML = SHAPE_ICONS[w.id] + "<span>" + w.label + "</span>";
+      b.innerHTML = SHAPE_ICONS[w.id] + "<span></span>";
+      b.lastChild.textContent = tr(w.key);
       b.addEventListener("click", function () { state.wrap = w.id; apply(); });
       box.appendChild(b);
     });
@@ -2106,26 +2220,29 @@
     var box = el("wrapColors");
     box.innerHTML = "";
     WRAP_COLORS.forEach(function (c, i) {
-      box.appendChild(swatchEl(c, state.wrapColor === i, function () { state.wrapColor = i; apply(); }, "لون التغليف"));
+      box.appendChild(swatchEl(c, state.wrapColor === i, function () { state.wrapColor = i; apply(); }, tr("label.wrapColor")));
     });
   }
   function renderRibbonColors() {
     var box = el("ribbonColors");
     box.innerHTML = "";
     RIBBON_COLORS.forEach(function (c, i) {
-      box.appendChild(swatchEl(c, state.ribbonColor === i, function () { state.ribbonColor = i; apply(); }, "لون الشريط"));
+      box.appendChild(swatchEl(c, state.ribbonColor === i, function () { state.ribbonColor = i; apply(); }, tr("label.ribbonColor")));
     });
   }
   function renderBadges() {
     var n = totalFlowers();
-    el("totalChip").textContent = ar(n) + " / " + ar(MAX_FLOWERS) + " وردة";
+    el("totalChip").textContent = tr("stage.totalChip", { n: ar(n), max: ar(MAX_FLOWERS) });
     el("badgeCount").textContent = ar(n);
     var kinds = {};
     state.groups.forEach(function (g) { kinds[g.type] = true; });
-    var names = Object.keys(kinds).map(function (t) { return FLOWERS[t].label; });
-    var wrapName = WRAPS.filter(function (w) { return w.id === state.wrap; })[0].label;
-    el("stageMix").textContent = (names.length ? names.join(" + ") : "لا ورود بعد") +
-      " · تغليف " + wrapName + " " + WRAP_COLORS[state.wrapColor].name;
+    var names = Object.keys(kinds).map(function (t) { return fLabel(t); });
+    var wrapName = tr(WRAPS.filter(function (w) { return w.id === state.wrap; })[0].key);
+    el("stageMix").textContent = tr("stage.mix", {
+      flowers: names.length ? names.join(" + ") : tr("stage.noFlowers"),
+      wrap: wrapName,
+      color: swName(WRAP_COLORS[state.wrapColor])
+    });
   }
 
   var pending = false;
@@ -2185,7 +2302,7 @@
     if (canvas.toBlob) canvas.toBlob(function (b) { lastBlob = b; }, "image/png");
     if (window.claude && window.claude.use) {
       window.claude.use("downloads").then(function (dl) {
-        if (dl) el("modalNote").textContent = "اضغط «تنزيل الصورة» لحفظها على جهازك، أو انسخها لمشاركتها.";
+        if (dl) el("modalNote").textContent = tr("modal.saveNoteDl");
       }).catch(function () { });
     }
   }
@@ -2194,12 +2311,12 @@
       var c = snapshot();
       if (c.toBlob) { c.toBlob(function (b) { lastBlob = b; doDownload(); }, "image/png"); return; }
     }
-    var name = "باقتي.png";
+    var name = tr("file.imageName");
     if (window.claude && window.claude.use) {
       window.claude.use("downloads").then(function (dl) {
         if (dl && lastBlob) {
           dl.save({ filename: name, data: lastBlob })
-            .then(function () { toast("تم حفظ الصورة"); })
+            .then(function () { toast(tr("toast.imageSaved")); })
             .catch(function () { anchorFallback(name); });
         } else anchorFallback(name);
       }).catch(function () { anchorFallback(name); });
@@ -2213,19 +2330,19 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      toast("إن لم يبدأ التنزيل، احفظ الصورة بالضغط عليها مطوّلًا");
+      toast(tr("toast.downloadHint"));
     } catch (e) {
-      toast("احفظ الصورة بالضغط عليها مطوّلًا، أو بالزر الأيمن");
+      toast(tr("toast.longPress"));
     }
   }
   function copyImage() {
     if (!navigator.clipboard || !window.ClipboardItem || !lastBlob) {
-      toast("النسخ غير مدعوم في هذا المتصفح — احفظ الصورة بالضغط عليها مطوّلًا");
+      toast(tr("toast.copyUnsupported"));
       return;
     }
     navigator.clipboard.write([new ClipboardItem({ "image/png": lastBlob })])
-      .then(function () { toast("نُسخت الصورة إلى الحافظة"); })
-      .catch(function () { toast("تعذّر النسخ — احفظ الصورة بالضغط عليها مطوّلًا"); });
+      .then(function () { toast(tr("toast.imageCopied")); })
+      .catch(function () { toast(tr("toast.copyFailed")); });
   }
 
   /* ============ الهدية: الترميز والرابط ============ */
@@ -2292,7 +2409,7 @@
     };
   }
   function applyPayload(p) {
-    if (!p || !p.g || !p.g.length) throw new Error("هدية غير صالحة");
+    if (!p || !p.g || !p.g.length) throw new Error(tr("err.badGift"));
     var gs = [], i, n = 1;
     for (i = 0; i < p.g.length && i < 16; i++) {
       var a = p.g[i], type = TYPE_IDS[a[0]] || "rose";
@@ -2321,7 +2438,7 @@
     state.card = {
       on: !!(state.gift.msg || state.gift.to || state.gift.from),
       text: state.gift.msg.slice(0, 60),
-      sign: state.gift.from ? "من: " + state.gift.from : "",
+      sign: state.gift.from ? tr("reveal.signPrefix", { name: state.gift.from }) : "",
       to: state.gift.to,
       color: Math.max(0, Math.min(CARD_COLORS.length - 1, c[0] | 0)),
       design: Math.max(0, Math.min(CARD_DESIGNS.length - 1, c[1] | 0))
@@ -2380,7 +2497,7 @@
     if (pre && pre.id === id && pre.p) {
       window.__giftPre = null;
       pre.p.then(function (r) { routeGift(r, ok, fail); })
-        .catch(function () { fail("network", "تعذّر الاتصال بالخادم — تحقّق من اتصالك بالإنترنت ثم أعد المحاولة"); });
+        .catch(function () { fail("network", tr("err.network")); });
       return;
     }
     var ctrl = window.AbortController ? new AbortController() : null;
@@ -2393,13 +2510,13 @@
       routeGift(r, ok, fail);
     }).catch(function () {
       clearTimeout(timer);
-      fail("network", "تعذّر الاتصال بالخادم — تحقّق من اتصالك بالإنترنت ثم أعد المحاولة");
+      fail("network", tr("err.network"));
     });
   }
   function routeGift(r, ok, fail) {
     if (r.st === 200 && r.body && r.body.gift) ok(r.body.gift);
-    else if (r.st === 404) fail("not_found", (r.body && r.body.message) || "لم نعثر على هذه الهدية — تأكّد من الرابط");
-    else fail("server", (r.body && r.body.message) || "تعذّر فتح الهدية الآن — أعد المحاولة بعد قليل");
+    else if (r.st === 404) fail("not_found", tr("err.notFound"));
+    else fail("server", tr("err.server"));
   }
   function giftCode() {
     var h = (location.hash || "").replace(/^#/, "");
@@ -2417,7 +2534,7 @@
     box.innerHTML = "";
     CARD_DESIGNS.forEach(function (d, i) {
       var b = document.createElement("button");
-      b.type = "button"; b.className = "dsg"; b.textContent = d.label;
+      b.type = "button"; b.className = "dsg"; b.textContent = tr(d.key);
       b.setAttribute("aria-pressed", state.card.design === i ? "true" : "false");
       b.addEventListener("click", function () { state.card.design = i; refreshCard(); renderGiftUI(); renderCardUI(); });
       box.appendChild(b);
@@ -2427,7 +2544,7 @@
     CARD_COLORS.forEach(function (c, i) {
       cb.appendChild(swatchEl(c, state.card.color === i, function () {
         state.card.color = i; refreshCard(); renderGiftUI(); renderCardUI();
-      }, "لون البطاقة"));
+      }, tr("label.cardColor")));
     });
   }
   function giftStep(n) {
@@ -2463,7 +2580,7 @@
     /* لا بطاقة فارغة ولا نصّ افتراضي: البطاقة تظهر فقط إن كتب المستخدم شيئًا */
     state.card.on = !!(state.gift.msg || state.gift.to || state.gift.from);
     state.card.text = state.gift.msg.slice(0, 60);
-    state.card.sign = state.gift.from ? "من: " + state.gift.from : "";
+    state.card.sign = state.gift.from ? tr("reveal.signPrefix", { name: state.gift.from }) : "";
     state.card.to = state.gift.to;
     refreshCard();
     apply(false);
@@ -2494,7 +2611,7 @@
     if (to) {
       x.font = '400 ' + Math.round(26 * S) + 'px "Tajawal",sans-serif';
       x.fillStyle = "#9a7f72";
-      x.fillText("إلى: " + to, W / 2, cy + 36 * S);
+      x.fillText(tr("reveal.cardTo", { name: to }), W / 2, cy + 36 * S);
     }
     if (msg) {
       var size = msg.length > 90 ? 32 : msg.length > 45 ? 38 : 44;
@@ -2514,7 +2631,7 @@
     if (from) {
       x.font = '400 ' + Math.round(26 * S) + 'px "Tajawal",sans-serif';
       x.fillStyle = "#8d7a71";
-      x.fillText("من: " + from, W / 2, H - 42 * S);
+      x.fillText(tr("reveal.signPrefix", { name: from }), W / 2, H - 42 * S);
     }
     return out;
   }
@@ -2535,10 +2652,10 @@
     }).then(function (r) {
       clearTimeout(timer);
       if (r.ok && r.body && r.body.path) ok(r.body);
-      else fail(r.body && r.body.message ? r.body.message : "تعذّر حفظ الهدية الآن — أعد المحاولة بعد قليل");
+      else fail(tr("err.saveGift"));
     }).catch(function () {
       clearTimeout(timer);
-      fail("تعذّر الاتصال بالخادم — تحقّق من الإنترنت ثم أعد المحاولة");
+      fail(tr("err.network"));
     });
   }
 
@@ -2557,13 +2674,13 @@
       return;
     }
     var btn = el("gSend");
-    busy(btn, true, "جارٍ تجهيز هديتك…");
+    busy(btn, true, tr("btn.preparing"));
     postGift(payload, function (body) {
-      busy(btn, false, "إنشاء رابط الهدية");
+      busy(btn, false, tr("btn.createLink"));
       giftCache = { sig: sig, url: shortURL(body.path) };
       showGiftLink(giftCache.url);
     }, function (msg) {
-      busy(btn, false, "إنشاء رابط الهدية");
+      busy(btn, false, tr("btn.createLink"));
       giftError(msg);
     });
   }
@@ -2593,7 +2710,7 @@
         i.classList.add("sr");
         if (okc) { done(); return; }
       } catch (e) { }
-      toast("انسخ الرابط يدويًا من الصندوق أعلاه");
+      toast(tr("toast.copyManually"));
     }
   }
 
@@ -2628,14 +2745,19 @@
     var rv = el("reveal");
     rv.hidden = false;
     makePetals();
-    el("rvTo").textContent = state.gift.to ? "إلى " + state.gift.to : "";
-    el("rvFrom").textContent = state.gift.from ? "من " + state.gift.from : "";
-    el("gmTo").textContent = state.gift.to ? "إلى " + state.gift.to : "";
-    el("gmText").textContent = state.gift.msg || "";
-    el("gmFrom").textContent = state.gift.from ? "من " + state.gift.from : "";
-    el("gmText").style.display = state.gift.msg ? "" : "none";
+    fillGiftTexts();
     el("rvOpen").focus();
   }
+  /* نصوص شاشة الاستلام: الأسماء والرسالة تُعرض كما كتبها المُرسِل بلا ترجمة */
+  function fillGiftTexts() {
+    el("rvTo").textContent = state.gift.to ? tr("reveal.to", { name: state.gift.to }) : "";
+    el("rvFrom").textContent = state.gift.from ? tr("reveal.from", { name: state.gift.from }) : "";
+    el("gmTo").textContent = state.gift.to ? tr("reveal.to", { name: state.gift.to }) : "";
+    el("gmFrom").textContent = state.gift.from ? tr("reveal.from", { name: state.gift.from }) : "";
+    el("gmText").textContent = state.gift.msg || "";
+    el("gmText").style.display = state.gift.msg ? "" : "none";
+  }
+
   function playReveal() {
     var rv = el("reveal");
     rv.classList.add("gone");
@@ -2670,7 +2792,7 @@
     el("loading").style.display = "none";
     el("reveal").hidden = true;
     var box = el("giftErr");
-    el("geTitle").textContent = kind === "not_found" ? "رابط الهدية غير صحيح" : "تعذّر فتح الهدية";
+    el("geTitle").textContent = tr(kind === "not_found" ? "err.badLinkTitle" : "err.openTitle");
     el("geMsg").textContent = msg;
     var r = el("geRetry");
     r.hidden = !retry;
@@ -2682,6 +2804,71 @@
     var n = el("loadingText");
     if (n) n.textContent = t; else el("loading").textContent = t;
     el("loading").style.display = "";
+  }
+
+  /* ============ تطبيق اللغة على الصفحة ============ */
+  /* النصوص الثابتة تحمل data-i18n* في HTML؛ والديناميكية تُعاد رسمتها عبر apply() */
+  function applyStaticI18n() {
+    var d = document, i, nodes;
+    nodes = d.querySelectorAll("[data-i18n]");
+    for (i = 0; i < nodes.length; i++) nodes[i].textContent = tr(nodes[i].getAttribute("data-i18n"));
+    [["data-i18n-ph", "placeholder"], ["data-i18n-aria-label", "aria-label"],
+     ["data-i18n-title", "title"], ["data-i18n-alt", "alt"]].forEach(function (pair) {
+      var list = d.querySelectorAll("[" + pair[0] + "]");
+      for (var j = 0; j < list.length; j++) list[j].setAttribute(pair[1], tr(list[j].getAttribute(pair[0])));
+    });
+    var L = lang();
+    d.documentElement.setAttribute("lang", L);
+    d.documentElement.setAttribute("dir", I18 ? I18.dir(L) : "rtl");
+    d.title = tr("meta.title");
+    function meta(sel, val) { var m = d.querySelector(sel); if (m) m.setAttribute("content", val); }
+    meta('meta[name="description"]', tr("meta.description"));
+    meta('meta[name="apple-mobile-web-app-title"]', tr("meta.title"));
+    meta('meta[property="og:locale"]', I18 ? I18.locale(L) : "ar_AR");
+    meta('meta[property="og:site_name"]', tr("meta.title"));
+    meta('meta[property="og:title"]', tr("meta.ogTitle"));
+    meta('meta[property="og:description"]', tr("meta.ogDescription"));
+    meta('meta[name="twitter:title"]', tr("meta.ogTitle"));
+    meta('meta[name="twitter:description"]', tr("meta.ogDescription"));
+    var sw = el("langSwitch");
+    if (sw) {
+      var bs = sw.querySelectorAll("button");
+      for (i = 0; i < bs.length; i++) {
+        var on = bs[i].getAttribute("data-lang") === L;
+        bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+        bs[i].textContent = tr("lang." + bs[i].getAttribute("data-lang"));
+      }
+    }
+  }
+  function setLanguage(next) {
+    if (!I18 || next === lang()) return;
+    I18.set(next);
+    applyStaticI18n();
+    /* النصوص الشخصية (الرسالة والأسماء) لا تُترجَم. يُستبدل النصّ المبدئي وحده */
+    if (isDefaultCardText(state.card.text)) {
+      state.card.text = defaultCardText(next);
+      if (el("cardText")) el("cardText").value = state.card.text;
+      refreshCard();
+    }
+    renderTypes();
+    renderTypeColors();
+    renderCardUI();
+    renderDecor();
+    renderWrapColors();
+    renderRibbonColors();
+    renderGiftUI();
+    if (state.gift.from) state.card.sign = tr("reveal.signPrefix", { name: state.gift.from });
+    el("cntOut").textContent = ar(picker.count);
+    if (document.body.classList.contains("gift-mode")) fillGiftTexts();
+    apply(false);
+  }
+  function bindLangSwitch() {
+    var sw = el("langSwitch");
+    if (!sw) return;
+    sw.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("button[data-lang]") : null;
+      if (b) setLanguage(b.getAttribute("data-lang"));
+    });
   }
 
   /* ============ الربط ============ */
@@ -2702,7 +2889,7 @@
     });
     el("addBtn").addEventListener("click", function () {
       var room = MAX_FLOWERS - totalFlowers();
-      if (room <= 0) { toast("الباقة ممتلئة (" + ar(MAX_FLOWERS) + " وردة)"); return; }
+      if (room <= 0) { toast(tr("toast.full", { n: ar(MAX_FLOWERS) })); return; }
       var add = Math.min(room, picker.count);
       var g = state.groups.filter(function (x) {
         return x.type === picker.type && x.hex.toLowerCase() === picker.hex.toLowerCase();
@@ -2710,8 +2897,8 @@
       if (g) g.count += add;
       else state.groups.push({ id: state.nextId++, type: picker.type, hex: picker.hex, cname: picker.cname, count: add });
       apply(true);
-      toast("أُضيف " + ar(add) + " " + FLOWERS[picker.type].label + " " + picker.cname +
-        (add < picker.count ? " (بلغت الباقة الحد الأقصى)" : ""));
+      toast(tr(add < picker.count ? "toast.addedCapped" : "toast.added",
+        { n: ar(add), type: fLabel(picker.type), color: dispColor(picker.type, picker.hex, picker.cname) }));
     });
     el("selClose").addEventListener("click", function () { selIndex = -1; updateSelRing(); renderSelPanel(); });
     el("selReset").addEventListener("click", function () {
@@ -2759,7 +2946,7 @@
       if (TEX.card) refreshCard();
       renderTypes(); renderTypeColors();
       apply(true);
-      toast("أُعيد التصميم إلى الباقة الأصلية");
+      toast(tr("toast.resetDone"));
     });
     el("rotL").addEventListener("click", function () { cam.az -= 0.35; dirty = true; });
     el("rotR").addEventListener("click", function () { cam.az += 0.35; dirty = true; });
@@ -2780,7 +2967,7 @@
     el("loading").style.display = "none";
     state = defaultState();
     apply(true);
-    toast("رابط الهدية غير مكتمل — هذه باقة افتراضية يمكنك تعديلها");
+    toast(tr("toast.partialLink"));
   }
   function start() {
     try {
@@ -2792,7 +2979,7 @@
       setupScene();
       var gid = giftIdFromPath(), code = giftCode();
       if (gid) {
-        loadingText("يفتح هديتك…");
+        loadingText(tr("stage.openingGift"));
         (function load() {
           fetchGift(gid, function (p) {
             try {
@@ -2802,19 +2989,19 @@
               apply(true);
               enterGiftMode();
             } catch (e) {
-              showGiftError("not_found", "بيانات هذه الهدية غير مكتملة", null);
+              showGiftError("not_found", tr("err.incompleteGift"), null);
             }
           }, function (kind, msg) {
             showGiftError(kind, msg, kind === "not_found" ? null : function () {
               el("giftErr").hidden = true;
               document.body.classList.remove("gift-mode");
-              loadingText("يفتح هديتك…");
+              loadingText(tr("stage.openingGift"));
               load();
             });
           });
         })();
       } else if (code) {                      /* روابط الهدايا القديمة (#gz…) تبقى تعمل */
-        loadingText("يفتح هديتك…");
+        loadingText(tr("stage.openingGift"));
         unpackGift(code, function (p) {
           try {
             applyPayload(p);
@@ -2830,7 +3017,7 @@
         window.__models = modelNames.slice();
         if (modelNames.length) {
           apply(true);
-          toast("تم تحميل نماذج GLB: " + modelNames.join("، "));
+          toast("GLB: " + modelNames.join(", "));
         }
       });
     } catch (e) {
@@ -2840,6 +3027,8 @@
   }
 
   stripTracking();
+  applyStaticI18n();
+  bindLangSwitch();
   bindUI();
   apply(false);
   bootEngine();
