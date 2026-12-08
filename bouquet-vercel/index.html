@@ -591,5 +591,26 @@ html[dir="ltr"] .gm-to,html[dir="ltr"] .gm-from,html[dir="ltr"] .rv-to,html[dir=
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/three-bundle.js" onerror="window.__threeFailed=true"></script>
 <script src="/app.js"></script>
+
+<!-- Vercel Web Analytics (خطة Hobby المجانية) — زيارات الصفحات فقط.
+     beforeSend يحذف الهاش والاستعلام ويحوّل /g/<id> إلى /g/[id]،
+     فلا تغادر المتصفحَ أسماءُ المرسل أو المستلم ولا الرسائل الشخصية
+     (الروابط القديمة تحمل بيانات الهدية داخل #gz... ولذلك تُحذف). -->
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+window.va("beforeSend", function (event) {
+  try {
+    var u = new URL(event.url);
+    u.hash = "";
+    u.search = "";
+    u.pathname = u.pathname.replace(/^\/g\/[^/]+\/?$/, "/g/[id]");
+    event.url = u.toString();
+    return event;
+  } catch (e) {
+    return null; /* تعذّر التنظيف: لا نرسل شيئًا */
+  }
+});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
