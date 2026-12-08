@@ -2823,9 +2823,9 @@
     d.title = tr("meta.title");
     function meta(sel, val) { var m = d.querySelector(sel); if (m) m.setAttribute("content", val); }
     meta('meta[name="description"]', tr("meta.description"));
-    meta('meta[name="apple-mobile-web-app-title"]', tr("meta.title"));
+    meta('meta[name="apple-mobile-web-app-title"]', tr("meta.siteName"));
     meta('meta[property="og:locale"]', I18 ? I18.locale(L) : "ar_AR");
-    meta('meta[property="og:site_name"]', tr("meta.title"));
+    meta('meta[property="og:site_name"]', tr("meta.siteName"));
     meta('meta[property="og:title"]', tr("meta.ogTitle"));
     meta('meta[property="og:description"]', tr("meta.ogDescription"));
     meta('meta[name="twitter:title"]', tr("meta.ogTitle"));

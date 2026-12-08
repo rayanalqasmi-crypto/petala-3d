@@ -20,9 +20,10 @@
 
     /* ============================== العربية ============================== */
     ar: {
-      "meta.title": "باقة من تصميمك",
-      "meta.description": "صمّم باقة ورد ثلاثية الأبعاد وأرسلها هدية برسالة إهداء ورابط خاص — بلا تسجيل دخول.",
-      "meta.ogTitle": "وصلتك باقة ورد 💐",
+      "meta.siteName": "Petala 3D",
+      "meta.title": "Petala 3D · زهور لا تذبل أبدًا",
+      "meta.description": "Petala 3D — زهور لا تذبل أبدًا: صمّم باقة ورد ثلاثية الأبعاد وأرسلها هدية برسالة إهداء ورابط خاص، بلا تسجيل دخول.",
+      "meta.ogTitle": "Petala 3D · وصلتك باقة ورد 💐",
       "meta.ogDescription": "افتح الرابط لترى الباقة بثلاثة أبعاد وتدوّرها ٣٦٠ درجة.",
 
       "num.1": "١",
@@ -37,9 +38,9 @@
       "lang.ar": "AR",
       "lang.en": "EN",
 
-      "app.title": "باقة من تصميمك",
-      "app.tagline": "اختَر الورود والتغليف، وشاهد الباقة تتكوّن أمامك",
-      "app.mark": "ور",
+      "app.title": "Petala 3D",
+      "app.tagline": "زهور لا تذبل أبدًا",
+      "app.hint": "اختَر الورود والتغليف، وشاهد الباقة تتكوّن أمامك",
 
       "sec.type": "اختَر نوع الورد",
       "sec.list": "مكوّنات باقتك",
@@ -264,9 +265,10 @@
 
     /* ============================== English ============================== */
     en: {
-      "meta.title": "A Bouquet of Your Own",
-      "meta.description": "Design a 3D flower bouquet and send it as a gift with a message and a private link — no sign-in needed.",
-      "meta.ogTitle": "A bouquet just arrived for you 💐",
+      "meta.siteName": "Petala 3D",
+      "meta.title": "Petala 3D · Flowers That Never Fade",
+      "meta.description": "Petala 3D — Flowers That Never Fade: design a 3D flower bouquet and send it as a gift with a message and a private link, no sign-in needed.",
+      "meta.ogTitle": "Petala 3D · A bouquet just arrived for you 💐",
       "meta.ogDescription": "Open the link to see the bouquet in 3D and spin it a full 360°.",
 
       "num.1": "1",
@@ -281,9 +283,9 @@
       "lang.ar": "AR",
       "lang.en": "EN",
 
-      "app.title": "A Bouquet of Your Own",
-      "app.tagline": "Pick your flowers and wrapping, and watch the bouquet come together",
-      "app.mark": "BQ",
+      "app.title": "Petala 3D",
+      "app.tagline": "Flowers That Never Fade.",
+      "app.hint": "Pick your flowers and wrapping, and watch the bouquet come together",
 
       "sec.type": "Choose a flower",
       "sec.list": "Your bouquet",

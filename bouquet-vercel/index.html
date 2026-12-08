@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>باقة من تصميمك · A Bouquet of Your Own</title>
-<meta name="description" content="صمّم باقة ورد ثلاثية الأبعاد وأرسلها هدية برسالة إهداء ورابط خاص — بلا تسجيل دخول. · Design a 3D flower bouquet and send it as a gift with a message and a private link — no sign-in needed.">
+<title>Petala 3D · زهور لا تذبل أبدًا · Flowers That Never Fade</title>
+<meta name="description" content="Petala 3D — زهور لا تذبل أبدًا: صمّم باقة ورد ثلاثية الأبعاد وأرسلها هدية برسالة إهداء ورابط خاص، بلا تسجيل دخول. · Petala 3D — Flowers That Never Fade: design a 3D flower bouquet and send it as a gift with a message and a private link, no sign-in needed.">
 <meta name="theme-color" content="#fbf4ee">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="باقة من تصميمك">
+<meta name="apple-mobile-web-app-title" content="Petala 3D">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:site_name" content="باقة من تصميمك · A Bouquet of Your Own">
-<meta property="og:title" content="وصلتك باقة ورد 💐 · A bouquet just arrived for you">
+<meta property="og:site_name" content="Petala 3D">
+<meta property="og:title" content="Petala 3D · وصلتك باقة ورد 💐 · A bouquet just arrived for you">
 <meta property="og:description" content="افتح الرابط لترى الباقة بثلاثة أبعاد وتدوّرها ٣٦٠ درجة. · Open the link to see the bouquet in 3D and spin it a full 360°.">
 <meta property="og:image" content="/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="باقة ورد ثلاثية الأبعاد · A 3D flower bouquet">
+<meta property="og:image:alt" content="Petala 3D — زهور لا تذبل أبدًا · Flowers That Never Fade">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="وصلتك باقة ورد 💐 · A bouquet just arrived for you">
+<meta name="twitter:title" content="Petala 3D · وصلتك باقة ورد 💐 · A bouquet just arrived for you">
 <meta name="twitter:description" content="افتح الرابط لترى الباقة بثلاثة أبعاد وتدوّرها ٣٦٠ درجة. · Open the link to see the bouquet in 3D and spin it a full 360°.">
 <meta name="twitter:image" content="/og.png">
-<meta name="twitter:image:alt" content="باقة ورد ثلاثية الأبعاد · A 3D flower bouquet">
+<meta name="twitter:image:alt" content="Petala 3D — زهور لا تذبل أبدًا · Flowers That Never Fade">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -113,11 +113,12 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   display:flex;flex-direction:column;min-height:0;
 }
 .panel-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
-.mark{width:40px;height:40px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9dde2,#d98b9c 70%);
-  display:grid;place-items:center;box-shadow:inset 0 -3px 6px rgba(150,90,100,.25)}
-.mark span{font-family:var(--display);color:#fff;font-size:18px;line-height:1}
-.panel-head h1{font-family:var(--display);font-size:20px;margin:0;font-weight:600;letter-spacing:.2px}
-.panel-head p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.mark{width:44px;height:44px;flex:none;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fffdfc,#fae7ea 72%);
+  border:1px solid var(--accent-soft);display:grid;place-items:center;box-shadow:0 3px 10px rgba(160,110,120,.14)}
+.mark img{width:32px;height:32px;display:block}
+.panel-head h1{font-family:var(--display);font-size:21px;margin:0;font-weight:600;letter-spacing:.4px}
+.panel-head .tagline{margin:3px 0 0;font-size:12.5px;color:var(--accent);font-weight:500;letter-spacing:.1px}
+.panel-head .subhint{margin:2px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
 .panel-body{overflow-y:auto;padding:4px 20px 20px;flex:1;min-height:0}
 @media (max-width:900px){.panel-body{overflow:visible}}
 
@@ -382,10 +383,11 @@ html[dir="ltr"] .gm-to,html[dir="ltr"] .gm-from,html[dir="ltr"] .rv-to,html[dir=
   <!-- لوحة التحكّم -->
   <aside class="panel">
     <div class="panel-head">
-      <div class="mark"><span data-i18n="app.mark">ور</span></div>
+      <div class="mark"><img src="/logo.svg" alt="" width="32" height="32" decoding="async"></div>
       <div>
-        <h1 data-i18n="app.title">باقة من تصميمك</h1>
-        <p data-i18n="app.tagline">اختَر الورود والتغليف، وشاهد الباقة تتكوّن أمامك</p>
+        <h1 data-i18n="app.title">Petala 3D</h1>
+        <p class="tagline" data-i18n="app.tagline">زهور لا تذبل أبدًا</p>
+        <p class="subhint" data-i18n="app.hint">اختَر الورود والتغليف، وشاهد الباقة تتكوّن أمامك</p>
       </div>
     </div>
 

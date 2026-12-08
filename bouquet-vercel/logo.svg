@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <defs>
+    <linearGradient id="plo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3d2d8"/><stop offset="1" stop-color="#e7b2bd"/></linearGradient>
+    <linearGradient id="plm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2a3b1"/><stop offset="1" stop-color="#d1869a"/></linearGradient>
+    <linearGradient id="pli" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c4717f"/><stop offset="1" stop-color="#b05d6e"/></linearGradient>
+  </defs>
+  <g transform="translate(32 33)">
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(30.0) scale(0.98) skewX(10)" fill="url(#plo)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(90.0) scale(0.98) skewX(10)" fill="url(#plo)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(150.0) scale(0.98) skewX(10)" fill="url(#plo)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(210.0) scale(0.98) skewX(10)" fill="url(#plo)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(270.0) scale(0.98) skewX(10)" fill="url(#plo)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(330.0) scale(0.98) skewX(10)" fill="url(#plo)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(0.0) scale(0.72) skewX(10)" fill="url(#plm)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(72.0) scale(0.72) skewX(10)" fill="url(#plm)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(144.0) scale(0.72) skewX(10)" fill="url(#plm)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(216.0) scale(0.72) skewX(10)" fill="url(#plm)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(288.0) scale(0.72) skewX(10)" fill="url(#plm)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(55.0) scale(0.42) skewX(10)" fill="url(#pli)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(175.0) scale(0.42) skewX(10)" fill="url(#pli)"/>
+    <path d="M0 0 C 9 -7, 12 -19, 0 -29 C -12 -19, -9 -7, 0 0 Z" transform="rotate(295.0) scale(0.42) skewX(10)" fill="url(#pli)"/>
+  </g>
+</svg>
